@@ -40,6 +40,7 @@ Real cases a human caught after the agent's own review passed. Short form: what 
 - `widget` renamed to `tile` in components while the data, file names (`DashboardTileGrid`, `widgetDescriptor.ts`) and props still said the old or a vaguer term. → After a rename, grep the old term across file names, fields and exports and rename them all in the same change.
 - `dashboardV2Access`, `.dashboard-v2__section`, and other names carrying a version. → Name it for what it is; the folder already says v2.
 - A prop called `color` that only sets the background. → `backgroundColor`.
+- `GRID_COLUMNS`, `GRID_ROW_PX`, `GRID_GAP_PX`, `EMPTY_SECTION_ROWS` as separate exports that only make sense together. → One `GRID = { columns, rowPx, gapPx, emptySectionRows }`.
 
 ## Needless layer
 
@@ -86,6 +87,7 @@ Real cases a human caught after the agent's own review passed. Short form: what 
 - A behavior every caller of a shared component needs (fallback link, label, loading state) made an opt-in prop; some callers never pass it. → Make it the default; a prop only for real exceptions.
 - One `useState` per lazily imported module or loaded piece (each set once, in the same async block) plus an `!a || !b || …` readiness guard that grows with every addition. → One loader that returns an object, one state slot, `if (!lib)`; the state type comes from the loader instead of `any`.
 - A lookup that resolves a path step by step (state → city → item) but returns `null` on any miss, so callers run it again, or fetch more data, to learn which step failed. → Return the match with how far it got (`{ match, stateName, cityName }`); callers never re-resolve.
+- `canEditLayout()` beside other per-action `canX()` helpers. → One `hasPermission(mode, action)`; a new action is a new string, not a new function.
 
 ## Dead branch / history
 
@@ -127,6 +129,7 @@ Real cases a human caught after the agent's own review passed. Short form: what 
 - A ResizeObserver added to a hook shared by every tab and segmented control, to fix a case only one of them hits. → Keep it in that one component.
 - Table formatting "fixed" several times in prompts and output, while the renderer joined each row with a blank line. → Fix the renderer.
 - An "about 15 words" rule only in a field's description, while the schema allows 400 characters. → Enforce it in the schema.
+- A central `widgetSizes` table holding every widget type's default and minimum size, edited each time a widget is added. → Each widget declares its own sizes; only the shared `WidgetSize` type stays common, beside its consumers.
 
 ## Unmeasured number
 
