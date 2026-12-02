@@ -45,6 +45,8 @@ Matched specialists are **required**, not optional. A matched specialist that di
 | Security | touches auth, public endpoints, keys/tokens, uploads, outbound fetches, data exposure | triage → Threat model → `references/security.md` |
 | Tests | changes branching logic, or adds/changes tests | `write-tests` skill (value gate), else triage → Tests |
 | Sibling parity | adds a page/flow/component that has a same-role sibling, or behaviour that varies by role/mode/state | triage → Sibling parity |
+| Motion | adds or changes a transition, animation, keyframes or a motion component | `review-animations` skill; Block is a Critical finding |
+| UI states | adds or changes a component that renders data (tiles, lists, cards, tables) | `break-ui` skill in report-only mode: no toggle and no fixes, findings only |
 | Smells | touches 2+ files or adds 50+ lines (any non-trivial diff) | `code-smells` skill — reads changed files whole, side by side, for code that looks right but isn't: what a human reviewer would definitely point out and the agent's own pass keeps missing. Always its own subagent |
 
 The project binding maps each specialist to an installed agent or skill; unmapped ones use the checklist above in a generic subagent.
