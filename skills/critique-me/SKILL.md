@@ -3,7 +3,7 @@ name: critique-me
 description: "Pre-merge review and fixer for a diff or PR: triage, apply clear fixes, report what's left. Use before merging or committing a non-trivial change, after finishing a feature or multi-file fix, or when the user asks for a review or critique."
 metadata:
   author: mattpua
-  version: "1.19.0"
+  version: "1.20.0"
 ---
 
 # critique-me
@@ -23,11 +23,14 @@ Auto-fix clear, local issues in changed application code. Prefer simplify over a
 5a. **Comments** — in-process on every diff that adds or edits comments (see Comments). Not a specialist and not triage-gated.
 5b. **Reuse** — in-process when the diff adds or moves any type (named or inline), component, helper, query, schema, constant or parser: triage → Reuse, name **and** structural search across the whole repo. Not a subagent: it is grep plus judgment and you already hold the diff. A reuse pass that reports no structural search is incomplete → Warning.
 5c. **Claim check** — in-process on every behavior change (see Claim check). Not a specialist and not triage-gated.
+5d. **Fix everywhere** — when the diff fixes a pattern (a guard, an escape, a validation, a bug class), grep the repo for the same pattern and flag every unfixed copy. A fix in one place with the same bug next door → Warning.
 6. **Auto-fix** — clear bugs, rule violations, obvious reuse/YAGNI/trims and speculative robustness (see Right-sized scope) in app code. Do not edit agent docs; hand those to the invoking agent via living-docs. **Smells specialist findings are never auto-fixed:** ask the user per finding (question tool, per `code-smells` step 4) before editing; when critique-me itself runs as a subagent, list them under **Needs confirmation** so the invoking agent asks.
-7. **Verify** — typecheck/tests on touched paths when feasible; revert failed fixes.
+7. **Verify (hard gate)** — run typecheck and the tests for touched paths; revert failed fixes. If they can't run (missing deps, env setup), fix the setup or report it as **Critical: unverified** — never a footnote. A diff nobody typechecked or ran is not reviewed.
 8. **Report** — Fixes applied; Needs confirmation (smells); Claim check (source used, undelivered claims, undisclosed behavior); Critical / Warnings / Suggestions (Fixed / Deferred / Report-only); Skills applied; docs checked for drift; triage skip reasons; Agent config follow-up when required.
 
 **Done when:** the report covers every triage that matched, auto-fixes that were safe are applied, and handoffs are explicit.
+
+**Stay a review.** Spawn each matched specialist once. Don't drift into feature work or long manual verification; hand those off in the report. Always end with the report, even when a step failed. Clear bugs are fixed, not parked under "needs your OK" — only Smells findings wait for confirmation.
 
 ## Specialists
 
@@ -35,6 +38,7 @@ Matched specialists are **required**, not optional. A matched specialist that di
 
 - **Read-only.** Specialists return findings; they never edit. critique-me is the only writer, applies fixes once, then verifies once. Several agents editing the same files lose fixes.
 - **Evidence, not verdicts.** Each report lists what it searched or compared (commands, files, symbols) and what it found. "Looks fine" with no evidence → incomplete → Warning.
+- **Failure scenario per finding.** Every bug finding names concrete inputs or a sequence of events and the wrong result ("a saved tile with `place.w: 4` now fails validation, so the board can't save"). No scenario → Suggestion at most.
 - **Parallel, scoped.** Give each one the diff, the changed-file list, and only its checklist.
 - **No subagents available** (or already inside one) → run each matched checklist in-process, one after another, and say so in the report.
 - **Skip all** for docs-only, copy/style-only, or small diffs (under ~50 changed lines) that touch no auth, public endpoint, schema/migration, shared type/response shape or flag; run the in-process checks only and say so in the report. Tests-only diffs skip every specialist except Tests.
@@ -43,7 +47,9 @@ Matched specialists are **required**, not optional. A matched specialist that di
 | Specialist | Runs when the diff… | Checklist |
 | --- | --- | --- |
 | Blast radius | changes a shared type/response shape, URL/slug/key scheme, schema/migration/backfill, public API, flag | `blast-radius` skill |
-| Security | touches auth, public endpoints, keys/tokens, uploads, outbound fetches, data exposure | triage → Threat model → `references/security.md` |
+| Assumptions | changes behavior (any non-trivial logic, state, persistence or async code) | triage → Assumptions. Lists what the code silently assumes, then breaks each one |
+| Performance | adds loops, renders, queries or exports over collections | triage → Performance |
+| Security | touches auth, public endpoints, keys/tokens, uploads, outbound fetches, data exposure, or writes data that another surface reads (logs, audit/activity feeds, analytics events, search/system tables) | triage → Threat model → `references/security.md` |
 | Tests | changes branching logic, or adds/changes tests | `write-tests` skill (value gate), else triage → Tests |
 | Sibling parity | adds a page/flow/component that has a same-role sibling, or behaviour that varies by role/mode/state | triage → Sibling parity |
 | Motion | adds or changes a transition, animation, keyframes or a motion component | `review-animations` skill; Block is a Critical finding |
@@ -55,6 +61,8 @@ The project binding maps each specialist to an installed agent or skill; unmappe
 ## Right-sized scope
 
 Over-built is as wrong as under-built. For each piece of handling in the diff (retries, backoff, caches, dedupe, staleness caps, fallback tiers, edge-case branches, config knobs), ask: **will this realistically happen here, and what breaks if we don't handle it?** If the answer is “rarely, and nothing serious,” remove it (auto-fix when the removal is local). Don't suggest new hardening for theoretical cases either — only for failures that will actually occur at this project's scale.
+
+**Not theoretical:** input another user or an old client can write (stored JSON, URL params, imports), sizes users or queries control, and data saved by earlier versions. Validation, size caps and compatibility for those stay; Right-sized scope never removes them.
 
 **Subtract before you add**: prefer the change that removes something — a dead path, a helper column, a duplicate formatter, a second file — over one that adds a layer. One source of truth per decision. A smaller diff beats elegant boilerplate. Flag additions that a deletion would have made unnecessary.
 
