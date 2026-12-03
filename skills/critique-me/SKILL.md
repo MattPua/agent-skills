@@ -41,7 +41,7 @@ Matched specialists are **required**, not optional. A matched specialist that di
 - **Failure scenario per finding.** Every bug finding names concrete inputs or a sequence of events and the wrong result ("a saved tile with `place.w: 4` now fails validation, so the board can't save"). No scenario → Suggestion at most.
 - **Parallel, scoped.** Give each one the diff, the changed-file list, and only its checklist.
 - **No subagents available** (or already inside one) → run each matched checklist in-process, one after another, and say so in the report.
-- **Skip all** for docs-only, copy/style-only, or small diffs (under ~50 changed lines) that touch no auth, public endpoint, schema/migration, shared type/response shape or flag; run the in-process checks only and say so in the report. Tests-only diffs skip every specialist except Tests.
+- **Skip all** for docs-only, copy/style-only, or small diffs (under ~50 changed lines) that touch no auth, public endpoint, schema/migration, shared type/response shape, flag, or lookup/key logic, and fix no bug class (a fix to a bug class always gets Fix everywhere and Blast radius, whatever its size); run the in-process checks only and say so in the report. Tests-only diffs skip every specialist except Tests.
 - **Tests reads whole files.** The Tests specialist gets every touched test file in full, not just the hunks, and runs `write-tests` → Overlap across it. Duplication builds up across rounds; a hunk-only review never sees it. Overlapping existing tests in a touched file are in scope (exception to Only changed code).
 
 | Specialist | Runs when the diff… | Checklist |

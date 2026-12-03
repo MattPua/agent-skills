@@ -1,6 +1,6 @@
 ---
 name: teach-me
-description: "Structured Socratic tutoring when the user explicitly asks to be taught, quizzed, or drilled to mastery on a topic, including code they have not read yet: show a small piece, ask them to predict, reveal, then check, with a skill map at levels 0-5, spaced review, and a final assessment. Trigger phrases: 'teach me', 'tutor me', 'quiz me', 'drill me', 'help me master'. Not for one-off 'explain X' or 'what is X' questions."
+description: "Socratic tutoring to mastery with a skill map, spaced review and a final assessment. Use only when the user asks to be taught, quizzed or drilled ('teach me', 'quiz me'), not for one-off explanations."
 ---
 
 # Teach me

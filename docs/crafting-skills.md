@@ -34,21 +34,5 @@ Prefer “do X” over “don’t do Y”. Negation activates the banned behavio
 
 Operative steps name the **Skill tool** and the skill: `Call the Skill tool with "living-docs"`. One skill per call. Do not rely on `/skill` slash syntax (harness-specific).
 
-## Invocation split in this repo
 
-| Skill | Invocation | Why |
-| --- | --- | --- |
-| `verify-work` | Model | Agents should reach for proof before claiming done |
-| `living-docs` | Model | Agents should capture repeating lessons without being asked |
-| `write-tests` | Model | Agents pad suites with low-value tests; force a named regression per test |
-| `debug-root-cause` | Model | Agents default to symptom patches; force root-cause process |
-| `do-it` | User | Entry router; playbooks Call leaf skills so humans don’t |
-| `create-verification-skill` | User | Generate project `verify-<app>` harness (complements verify-work policy) |
-| `maintain-verification-skill` | User | Upkeep that harness + feature map |
-| `critique-me` | User | Explicit pre-merge review + auto-fix; deep, expensive |
-| `code-smells` | Model | Agents review one piece at a time; smells live between pieces |
-| `unslop` | User | Explicit prose edit pass |
-
-## README
-
-List every skill with a one-line description. Group **User-invoked** vs **Model-invoked**. Link the skill name to its `SKILL.md`.
+Structural rules (name = folder, description length (max 450 chars), SKILL.md size, links, cross-skill calls, README listing) are enforced by `scripts/check-skills.mjs` in CI.

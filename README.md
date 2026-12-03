@@ -18,17 +18,6 @@ Single skill:
 
 ```bash
 npx skills add MattPua/agent-skills -s verify-work
-npx skills add MattPua/agent-skills -s living-docs
-npx skills add MattPua/agent-skills -s write-tests
-npx skills add MattPua/agent-skills -s debug-root-cause
-npx skills add MattPua/agent-skills -s do-it
-npx skills add MattPua/agent-skills -s create-verification-skill
-npx skills add MattPua/agent-skills -s maintain-verification-skill
-npx skills add MattPua/agent-skills -s critique-me
-npx skills add MattPua/agent-skills -s code-smells
-npx skills add MattPua/agent-skills -s blast-radius
-npx skills add MattPua/agent-skills -s unslop
-npx skills add MattPua/agent-skills -s teach-me
 ```
 
 ```bash
@@ -52,6 +41,12 @@ The model may reach for these on its own, and you can also call them by name.
 | [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | Keep that harness/map honest (source + live pass) |
 | [`unslop`](skills/unslop/SKILL.md) | Remove AI writing patterns and restore human voice in prose |
 | [`teach-me`](skills/teach-me/SKILL.md) | Socratic tutoring to mastery, starting from unread material: show, predict, reveal, skill map, spaced review |
+| [`animate`](skills/animate/SKILL.md) | Build an animation, deciding whether, how and how long it should move |
+| [`review-animations`](skills/review-animations/SKILL.md) | Review motion code against a high craft bar |
+| [`break-ui`](skills/break-ui/SKILL.md) | Stress UI with worst-case data and report what broke |
+| [`fix-layout-shift`](skills/fix-layout-shift/SKILL.md) | Find and fix layout shift on load and after interaction |
+| [`how`](skills/how/SKILL.md) | Explain how a subsystem works and where code should live |
+| [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript conventions, loaded for .ts/.tsx files |
 
 ## User-invoked
 
@@ -68,21 +63,3 @@ Default for nontrivial work: **`/do-it`**. The agent also picks it on its own fo
 1. Install the skills.
 2. Copy each skill’s `templates/` into your standing agent docs; fill `{{…}}` placeholders.
 3. Product detail stays in the project. Skill bodies stay generic.
-
-## Layout
-
-```
-skills/
-  do-it/                        # model + user — entry / playbooks
-  verify-work/                  # model
-  living-docs/                  # model
-  write-tests/                  # model
-  debug-root-cause/             # model
-  create-verification-skill/    # user — generate verify-<app>
-  maintain-verification-skill/  # user — upkeep verify-<app>
-  critique-me/                  # user
-  unslop/                       # user
-  teach-me/                     # model
-docs/crafting-skills.md
-skills.sh.json
-```

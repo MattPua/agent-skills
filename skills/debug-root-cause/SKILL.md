@@ -27,7 +27,7 @@ Trace every problem to its root cause. Symptom patches (extra guards, retries, b
    - Build/import fail → cycle or wrong export → **fix the module boundary**
 6. **Fix the cause.** Prefer making the bad state unrepresentable over silencing it.
 7. **Verify.** Call the Skill tool with `"verify-work"`. Compiling or “looks right” is not enough when a runtime path exists.
-8. **Sweep the pattern.** Grep for the same mistake elsewhere. Fix instances or encode a structural guard (lint, type, test).
+8. **Sweep the pattern.** Name the bug class as a searchable construct, grep the whole package, and fix every same-class copy or encode a structural guard (lint, type, test). List each site in the reply.
 9. **Capture if it will repeat.** Call the Skill tool with `"living-docs"` when the miss is class-level and likely to recur.
 
 **Done when:** root cause is named, fix addresses that layer, verify-work evidence is fresh (or gaps named), and same-pattern sites are checked.
