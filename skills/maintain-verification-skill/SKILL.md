@@ -3,7 +3,7 @@ name: maintain-verification-skill
 description: "Keep a project verify-<app> skill and its feature map honest with a source pass and a live pass. Use when a verify-* skill's recipe no longer matches the app, its map is missing a feature you need to verify, or after features are added, renamed, or removed."
 metadata:
   author: mattpua
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # maintain-verification-skill
@@ -19,6 +19,16 @@ Say which:
 | **clean** | Every feature got source + live coverage; nothing to ship |
 | **changed** | One PR of proven doc/harness/map corrections |
 | **blocked** | Coverage or safe ship failed — name the blocker |
+
+## Quick mode (one gap)
+
+Use when verify-work (or a drive) hit one missing recipe or setup step and already has a working ad-hoc version. Skip the full pass:
+
+1. Turn the ad-hoc steps into a helper under `scripts/` (executable, setup + cleanup) and a `features/<name>.md` recipe; add it to `features/README.md`. Mention it in `SKILL.md` if it changes setup (users, flags, seed data).
+2. Run that one feature live through the new helper. Evidence survives cleanup.
+3. Outcome **changed** (or **blocked** with the blocker). Ship it where the harness lives: a PR if it's in a repo, otherwise just the edited skill directory. No source wave, no other features.
+
+Use the full pass below only after features are added, renamed or removed, or when several recipes look stale.
 
 ## Edit scope
 

@@ -3,7 +3,7 @@ name: create-verification-skill
 description: "Generate a project-local verify-<app> / verify-<surface> skill that launches, drives, and proves the real app, plus a feature map. Use when something needs runtime verification and no project verify-* skill covers that app or surface, or when the user asks for a verification harness."
 metadata:
   author: mattpua
-  version: "1.2.1"
+  version: "1.3.0"
 ---
 
 # create-verification-skill
@@ -42,6 +42,8 @@ Required sections (grounded in the interview — no leftover `{{…}}`):
 6. **Helpers** — any shipped script is executable; invocation shown in the skill body.
 
 Copy shape from `templates/verify-app-skill.md.example` if helpful.
+
+End every generated skill with a `## Gaps in this skill` section: needed setup or a recipe it lacks → get it working ad hoc, then call `maintain-verification-skill` in quick mode with what you built.
 
 ## 3. Seed the feature map
 
