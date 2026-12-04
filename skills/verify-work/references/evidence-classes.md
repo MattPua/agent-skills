@@ -20,6 +20,8 @@ Match every row your change touches.
 | **UI copy** | Copy matches product rules; no leftover placeholder or tutorial text | Look at the screen; **visual proof in the reply** |
 | **Backend / data function** | Runs correctly with real authz for the path changed | Live call against the running backend with a real authenticated session |
 | **HTTP / API route** | Auth reject and happy path behave as specified | Call the route; record status and body shape for both |
+| **Access gate / permission / role check** | Denied user is blocked and allowed user still works, in every surface the gate touches (UI and API) | Act as a denied **and** an allowed user (create them if needed); record both outcomes per surface |
+| **Gate, guard or bug fix (causal claim)** | The change is what produces the result | Show the result flip: same call/drive with the change off (base branch, gate removed) and on. Record both outputs; a sentence saying it fails without the change is not evidence |
 | **Database / schema / seed / migration** | Data layer works after the change; migrations produce the intended data | Exercise the **running** DB: apply the migration, query the changed data (counts, a sample row), read or write through the app path |
 | **Email** | Message is sent and renders | Trigger the send, then **open the real message** (dev inbox or provider). Assert subject, key body, CTA. A send OK or HTML snapshot alone is not proof |
 | **CI / deploy / infra** | Pipeline or deploy path succeeds | Green run, successful deploy or boot, or script exit 0 |
