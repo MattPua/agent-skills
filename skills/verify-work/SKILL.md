@@ -3,7 +3,7 @@ name: verify-work
 description: "Prove changes with concrete runtime evidence before claiming done. Use when finishing a task, claiming a fix, shipping UI/API/DB/email/CI work, or when \"verified\" / \"done\" / \"works\" is about to be said without fresh proof."
 metadata:
   author: mattpua
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
 # verify-work
@@ -16,13 +16,15 @@ Concrete evidence that the change works — not a description of how it should w
 2. Read the base contract, `references/evidence-classes.md`, then the project's **addons** file if it has one (its standing verify rule names the path). Apply every matching base row plus every matching addon row; an addon adds to or tightens a base row, never loosens it.
 3. For every applicable row, run the evidence. UI needs live UI plus visual proof in the reply. When a project-local `verify-<app>` skill exists, Call the Skill tool with that skill for app/UI drives (feature map recipes beat ad-hoc clicks).
 4. Name what you proved in the reply. Do not imply unverified layers are done.
-5. If you cannot get proof: say so. Tighten or add a project addon row the same turn; if the gap would hit any project, propose a base-table row for this skill instead of keeping it local. Call the Skill tool with `"living-docs"` when the miss will repeat.
+5. If you cannot get proof: stop and ask the user for input before replying done (see Gaps). Then tighten or add a project addon row the same turn; if the gap would hit any project, propose a base-table row for this skill instead of keeping it local. Call the Skill tool with `"living-docs"` when the miss will repeat.
 
-**Done when:** every applicable base and addon row has fresh evidence named in the reply, or gaps are explicitly named and the addons updated.
+**Done when:** every applicable base and addon row has fresh evidence named in the reply, or the user has answered your question about each gap.
 
 ## Gaps
 
-Do not write gaps off. Prefer documenting the exact evidence steps to run once unblocked over hoping the human will QA.
+Do not write gaps off. A gap is acceptable only with a named blocker you can't clear this turn (stack down, missing account or data, a change only a person can make). "The first click didn't take" is not a blocker: when the stack is up and a UI path exists, make at least two real attempts (a different selector, a real click by snapshot uid instead of a scripted one) before falling back. API or test proof of a UI behavior is then a gap to name, not evidence. Accounts, roles, seed data and code from a dependent PR that you can create or overlay locally are setup, not blockers: create them, then clean up.
+
+**Can't verify → ask, don't report.** When a row is still unproven, don't end with "not verified" or a list of gaps. Ask the user with the question tool (or end the reply with one question): name the unproven row, the blocker, and the input that would clear it (an account, data, a running service, approval to overlay files, or "accept as unverified"). Then continue with their answer.
 
 ### Missing harness → prompt the user
 
