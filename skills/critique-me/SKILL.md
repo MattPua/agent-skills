@@ -1,9 +1,9 @@
 ---
 name: critique-me
-description: "Pre-merge review and fixer for a diff or PR: triage, apply clear fixes, report what's left. Use before merging or committing a non-trivial change, after finishing a feature or multi-file fix, or when the user asks for a review or critique."
+description: "Pre-merge review and fixer for a diff or PR: triage, apply clear fixes, report what's left. Use before merging or committing a non-trivial change, after finishing a feature or multi-file fix, before pushing fixes for PR review comments, or when the user asks for a review or critique."
 metadata:
   author: mattpua
-  version: "1.20.0"
+  version: "1.21.0"
 ---
 
 # critique-me
@@ -16,6 +16,7 @@ Auto-fix clear, local issues in changed application code. Prefer simplify over a
 
 1. **Load first** — this skill, then the project binding (search for `critique-me` binding / review notes). No binding → generics only; note that in the report.
 2. **Scope** — files or commits the user named; otherwise uncommitted changes plus, on a branch with an open PR, the whole PR diff against its merge base. Never narrow to the latest commit on your own: earlier commits carry tests and code the review must see. Ask if unclear. Confirm non-empty.
+2a. **Fix commits** — when fixes for review comments were committed since the last critique-me run, review those commits before the next push. New locks, caches and guards written to answer a comment are new code nobody has reviewed.
 3. **Triage** — follow `references/triage.md`; decide which **specialists** (below) match. Call the Skill tool with `"living-docs"` when agent-config / docs triage matches. Doc drift triage runs on every behavior change.
 4. **Spawn specialists** — every matched specialist runs, in parallel, as a read-only subagent (see Specialists). While they run, **read full files** for the changed areas yourself (diffs alone are not enough).
 4a. **Blast radius** is a specialist: it runs when the diff changes something other code reads by value (a shared type or response shape, how a URL/slug/key is built, a DB schema/migration/backfill, a public API, a config or flag) and proves its one safety fact with the `blast-radius` skill.
@@ -23,10 +24,12 @@ Auto-fix clear, local issues in changed application code. Prefer simplify over a
 5a. **Comments** — in-process on every diff that adds or edits comments (see Comments). Not a specialist and not triage-gated.
 5b. **Reuse** — in-process when the diff adds or moves any type (named or inline), component, helper, query, schema, constant or parser: triage → Reuse, name **and** structural search across the whole repo. Not a subagent: it is grep plus judgment and you already hold the diff. A reuse pass that reports no structural search is incomplete → Warning.
 5c. **Claim check** — in-process on every behavior change (see Claim check). Not a specialist and not triage-gated.
-5d. **Fix everywhere** — when the diff fixes a pattern (a guard, an escape, a validation, a bug class), grep the repo for the same pattern and flag every unfixed copy. A fix in one place with the same bug next door → Warning.
+5d. **Fix everywhere** — when the diff fixes a pattern (a guard, an escape, a validation, a bug class), grep the repo for the same pattern and flag every unfixed copy. A fix in one place with the same bug next door → Warning. The same goes for what the diff **adds**: for a new guard, lock, access check or validation helper, list every path that reaches the same data or write (other endpoints, restore/undelete/import/copy, background jobs, raw-query routes) and show each one calls it. A path that skips it → Warning with the request that gets through.
 6. **Auto-fix** — clear bugs, rule violations, obvious reuse/YAGNI/trims and speculative robustness (see Right-sized scope) in app code. Do not edit agent docs; hand those to the invoking agent via living-docs. **Smells specialist findings are never auto-fixed:** ask the user per finding (question tool, per `code-smells` step 4) before editing; when critique-me itself runs as a subagent, list them under **Needs confirmation** so the invoking agent asks.
 7. **Verify (hard gate)** — run typecheck and the tests for touched paths; revert failed fixes. If they can't run (missing deps, env setup), fix the setup or report it as **Critical: unverified** — never a footnote. A diff nobody typechecked or ran is not reviewed.
-8. **Report** — Fixes applied; Needs confirmation (smells); Claim check (source used, undelivered claims, undisclosed behavior); Critical / Warnings / Suggestions (Fixed / Deferred / Report-only); Skills applied; docs checked for drift; triage skip reasons; Agent config follow-up when required.
+8. **Report** — Fixes applied; Decide before push; Needs confirmation (smells); Claim check (source used, undelivered claims, undisclosed behavior); Critical / Warnings / Suggestions (Fixed / Deferred / Report-only); Skills applied; docs checked for drift; triage skip reasons; Agent config follow-up when required.
+
+**No parking.** A finding with a concrete failure scenario is never Report-only: fix it, or list it under **Decide before push** with the scenario. "I didn't check" is not a report line; check it, or mark it Warning: unverified.
 
 **Done when:** the report covers every triage that matched, auto-fixes that were safe are applied, and handoffs are explicit.
 
@@ -41,14 +44,15 @@ Matched specialists are **required**, not optional. A matched specialist that di
 - **Failure scenario per finding.** Every bug finding names concrete inputs or a sequence of events and the wrong result ("a saved tile with `place.w: 4` now fails validation, so the board can't save"). No scenario → Suggestion at most.
 - **Parallel, scoped.** Give each one the diff, the changed-file list, and only its checklist.
 - **No subagents available** (or already inside one) → run each matched checklist in-process, one after another, and say so in the report.
-- **Skip all** for docs-only, copy/style-only, or small diffs (under ~50 changed lines) that touch no auth, public endpoint, schema/migration, shared type/response shape, flag, or lookup/key logic, and fix no bug class (a fix to a bug class always gets Fix everywhere and Blast radius, whatever its size); run the in-process checks only and say so in the report. Tests-only diffs skip every specialist except Tests.
+- **Never skip, whatever the size,** when the diff adds or changes an access or permission check, a public endpoint, a schema/migration, a shared type/response shape, a flag, or lookup/key logic, or fixes a bug class (which always gets Fix everywhere and Blast radius). Size is not a reason to skip these.
+- **Skip all** only for docs-only, copy/style-only, or diffs under ~50 changed lines that hit none of the never-skip items; run the in-process checks only, and name in the report each never-skip item you checked for. Tests-only diffs skip every specialist except Tests.
 - **Tests reads whole files.** The Tests specialist gets every touched test file in full, not just the hunks, and runs `write-tests` → Overlap across it. Duplication builds up across rounds; a hunk-only review never sees it. Overlapping existing tests in a touched file are in scope (exception to Only changed code).
 
 | Specialist | Runs when the diff… | Checklist |
 | --- | --- | --- |
 | Blast radius | changes a shared type/response shape, URL/slug/key scheme, schema/migration/backfill, public API, flag | `blast-radius` skill |
 | Assumptions | changes behavior (any non-trivial logic, state, persistence or async code) | triage → Assumptions. Lists what the code silently assumes, then breaks each one |
-| Performance | adds loops, renders, queries or exports over collections | triage → Performance |
+| Performance | adds loops, renders, queries or exports over collections, or a cache, LLM or network call | triage → Performance, and → Optional steps and paid calls for the latter |
 | Security | touches auth, public endpoints, keys/tokens, uploads, outbound fetches, data exposure, or writes data that another surface reads (logs, audit/activity feeds, analytics events, search/system tables) | triage → Threat model → `references/security.md` |
 | Tests | changes branching logic, or adds/changes tests | `write-tests` skill (value gate), else triage → Tests |
 | Sibling parity | adds a page/flow/component that has a same-role sibling, or behaviour that varies by role/mode/state | triage → Sibling parity |

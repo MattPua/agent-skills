@@ -58,7 +58,7 @@ List what the changed code silently assumes, then break each assumption with con
 
 - **Data age.** Data saved by older versions or newer clients still loads, validates and saves back unchanged; unknown fields survive load→save; a removed or renamed variant with saved instances gets a migration or alias; exports re-import.
 - **Trust.** Anything another user, an import or a URL can write is validated before use. Lookups keyed by user strings use own-property checks or `Map` (`__proto__`, `constructor`). Nulls and empties where the schema is loose.
-- **Timing.** The user may navigate, unmount, reload, switch tabs or click again while work is pending: pending writes lost on leave, double submit, timers or animation frames paused in background tabs, state read before it loads, check-then-act races on the server. The object you authorized must be the object you act on: a second lookup after the permission check (by a non-unique key, a request ID, a re-query by name or slug) reuses the authorized object or checks again.
+- **Timing.** The user may navigate, unmount, reload, switch tabs or click again while work is pending: pending writes lost on leave, double submit, timers or animation frames paused in background tabs, state read before it loads, check-then-act races on the server. Locks: taken in the same order as every other path that takes them, no slow work (compiles, queries, network) while a row lock is held, and the instance re-read under the lock before it is checked or saved (a stale in-memory copy writes old fields back). The object you authorized must be the object you act on: a second lookup after the permission check (by a non-unique key, a request ID, a re-query by name or slug) reuses the authorized object or checks again.
 - **Defaults and inheritance.** Empty arrays/objects falling back to defaults by accident; inherited settings (global ranges, filters, locks, permissions) honored by every new path; read-only or locked modes disable every control that changes the value.
 - **Cardinality.** Code meant to handle many sources, series or targets uses all of them, not `items[0]`.
 - **Size.** State the realistic maximum of every user- or query-controlled size (rows, items, string length, nesting, table growth). Unbounded → cap, limit or index.
@@ -84,7 +84,17 @@ When auth surfaces, public APIs, tokens/keys, uploads, SSRF-ish fetches, exports
 2. Delegate to a security agent/skill only if installed; give it `references/security.md` as the bar for what counts as a finding.
 3. Otherwise run `references/security.md` in-process: candidate gate, method, and the "Where bugs hide" sections that match the diff.
 4. **Every reader.** Grep for every place the new data is copied to or read from (search index, audit or activity log, cache, export, notification, analytics event, captured error message). For each, show where it enforces the source's per-object access; "uses the same resource" is not evidence. No user content or PII in telemetry.
-5. Report each finding with its status (confirmed / needs validation) and severity per that file; put ship posture in the report.
+5. **Every representation.** For a new gate, list each form the gated thing can take and show the gate sees it: a reference or alias to it, the same query under another type or nested inside another, raw SQL/HogQL reaching the same tables, a malformed value in the field the gate reads (list, dict, null where a string is expected must not 500).
+6. Report each finding with its status (confirmed / needs validation) and severity per that file; put ship posture in the report.
+
+## Optional steps and paid calls
+
+When the diff adds a cache, LLM or network call:
+
+- A failure in an optional step (cache read/write, enrichment, background notes) must not fail the parent; check every call sits inside the fallback.
+- Billable calls are bounded (output cap, input cap) and not repeated for the same input under concurrent fan-out.
+- Nothing user-written goes into logs, exception payloads, prompts shared across users, or a cache that outlives the source's deletion.
+- A model asked to select or copy is checked to have done so; its output is untrusted input.
 
 ## Product / performance / build simplicity
 
