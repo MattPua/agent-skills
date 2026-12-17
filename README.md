@@ -42,6 +42,7 @@ The model may reach for these on its own, and you can also call them by name.
 | [`unslop`](skills/unslop/SKILL.md) | Remove AI writing patterns and restore human voice in prose |
 | [`teach-me`](skills/teach-me/SKILL.md) | Socratic tutoring to mastery, starting from unread material: show, predict, reveal, skill map, spaced review |
 | [`design-ui`](skills/design-ui/SKILL.md) | Design, build and review screens: layout, controls, wording, forms, charts |
+| [`a11y`](skills/a11y/SKILL.md) | Keyboard, focus, screen-reader, contrast and zoom checks for a UI |
 | [`prototype`](skills/prototype/SKILL.md) | Flip through different versions of a UI, then keep the one you pick |
 | [`animate`](skills/animate/SKILL.md) | Build an animation, deciding whether, how and how long it should move |
 | [`review-animations`](skills/review-animations/SKILL.md) | Review motion code against a high craft bar |
