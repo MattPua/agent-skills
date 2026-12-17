@@ -41,6 +41,8 @@ The model may reach for these on its own, and you can also call them by name.
 | [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | Keep that harness/map honest (source + live pass) |
 | [`unslop`](skills/unslop/SKILL.md) | Remove AI writing patterns and restore human voice in prose |
 | [`teach-me`](skills/teach-me/SKILL.md) | Socratic tutoring to mastery, starting from unread material: show, predict, reveal, skill map, spaced review |
+| [`design-ui`](skills/design-ui/SKILL.md) | Design, build and review screens: layout, controls, wording, forms, charts |
+| [`prototype`](skills/prototype/SKILL.md) | Flip through different versions of a UI, then keep the one you pick |
 | [`animate`](skills/animate/SKILL.md) | Build an animation, deciding whether, how and how long it should move |
 | [`review-animations`](skills/review-animations/SKILL.md) | Review motion code against a high craft bar |
 | [`break-ui`](skills/break-ui/SKILL.md) | Stress UI with worst-case data and report what broke |

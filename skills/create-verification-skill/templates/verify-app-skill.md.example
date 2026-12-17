@@ -29,6 +29,10 @@ Store under: {{artifacts-dir}}
 
 {{proof-standards}}
 
+For UI: capture phone and desktop width, plus hover, open, loading, empty and error states, and
+look for clipping, overlap, dead space and mismatch with sibling screens. For forms: empty,
+invalid, double submit and server error each end in a visible result.
+
 ## Cleanup
 
 {{kill-only-what-you-started}}
