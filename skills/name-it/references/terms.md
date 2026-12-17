@@ -1,0 +1,87 @@
+# Terms
+
+Source: https://mattpua.com/docs/software/vocabulary
+
+- **Progressive disclosure** (UI patterns): Show the basics first and reveal advanced options when someone asks for them. _I might say:_ "too much to read, tell me where we stand", "too cluttered", "too many options", "overwhelming form"
+- **Empty state / zero state** (UI patterns): What a screen shows when there's no data yet. A good one explains and offers a next step. _I might say:_ "nothing happens when there are no items", "blank page", "nothing shows for new users"
+- **Skeleton loader** (UI patterns): Grey placeholder shapes in the layout of the real content, instead of a spinner. _I might say:_ "spinner feels slow", "loading looks janky"
+- **Optimistic update** (UI patterns): Update the UI right away, assume the server will agree, and roll back if it doesn't. _I might say:_ "feels slow", "click lag", "have to wait for it to save"
+- **Layout shift (CLS)** (UI patterns): Content jumping as things load. Fix it by reserving space up front. _I might say:_ "weird jumps when i drag it", "why does clicking it jump", "jumps around", "page jumps when loading", "janky loading"
+- **Information density** (UI patterns): How much fits on screen. Compact vs comfortable. _I might say:_ "too much whitespace", "too cramped", "fit more on screen"
+- **Visual hierarchy** (UI patterns): Size, weight and colour telling the eye what matters first. _I might say:_ "kinda confusing", "everything looks the same", "hard to scan", "nothing stands out"
+- **Destructive action / undo** (UI patterns): For dangerous actions prefer an undo over an "are you sure?" dialog nobody reads. _I might say:_ "scary delete button", "are you sure popup"
+- **Tooltip → popover → toast → drawer → modal** (UI patterns): Overlay types, lightest to heaviest interruption. _I might say:_ "popup", "which popup thing"
+- **Inline editing** (UI patterns): Edit a value where it's shown, without opening a form or modal. _I might say:_ "edit without opening a form", "click to rename"
+- **Affordance** (UI patterns): A visual cue that something can be clicked, dragged or changed. _I might say:_ "there's no affordance it can be clicked", "hard to understand what's in the input box", "looks like plain text", "not obviously clickable"
+- **Command palette** (UI patterns): A ⌘K launcher where you search for actions instead of hunting menus. _I might say:_ "cmd k", "quick search for actions"
+- **Sensible defaults** (UI patterns): Works well with zero configuration. _I might say:_ "too much setup", "have to configure everything"
+- **Escape hatch** (UI patterns): A way to drop to the raw or advanced option when the simple path isn't enough. _I might say:_ "let power users do the raw thing"
+- **Dark pattern** (UI patterns): UI that tricks people. Useful for naming what you don't want.
+- **Easing** (Motion): The speed curve of an animation. Ease-out feels responsive; linear feels robotic. _I might say:_ "animation feels robotic", "feels stiff"
+- **Stagger** (Motion): Items in a list animate in one after another, not all at once. _I might say:_ "everything pops in at once"
+- **Microinteraction** (Motion): A small response to one action: a like bounce or a toggle snapping. _I might say:_ "make it feel alive", "little touches"
+- **Perceived performance** (Motion): How fast it feels, not how fast it is. Skeletons and optimistic updates help. _I might say:_ "why is it so slow", "feels slower than it should", "feels slow even though it is fast"
+- **Vertical slice / walking skeleton** (Scope): Build one feature through every layer before widening. _I might say:_ "nothing works end to end", "all ui no backend"
+- **MVP** (Scope): The smallest thing that proves the idea with real users. _I might say:_ "smallest version", "just get it working"
+- **Happy path / edge cases** (Scope): The normal flow vs the weird inputs and failures around it. _I might say:_ "what if it fails", "weird inputs"
+- **Non-goals** (Scope): What we're deliberately not doing. Stops scope creep. _I might say:_ "scope keeps growing", "not doing that"
+- **Acceptance criteria** (Scope): The checkable conditions for "done".
+- **Spike** (Scope): A throwaway experiment to answer one question. _I might say:_ "quick experiment", "just try it"
+- **Feature flag / kill switch** (Scope): Turn code on for some people, or off for everyone, without a deploy. _I might say:_ "turn it off without deploying", "roll out slowly"
+- **Single source of truth / derived state** (Code shape): Store a fact once; compute everything else from it. _I might say:_ "numbers out of sync", "two places disagree"
+- **Colocation** (Code shape): Keep code next to the thing that uses it.
+- **YAGNI / rule of three** (Code shape): Don't abstract until you've repeated it three times. _I might say:_ "over-engineered", "too abstract"
+- **Leaky abstraction** (Code shape): A wrapper that forces you to know what's underneath anyway.
+- **Coupling vs cohesion** (Code shape): Low coupling: changes don't ripple. High cohesion: related things live together.
+- **Blast radius** (Code shape): Everything a change could break. _I might say:_ "what could this break"
+- **Breaking change / backwards compatible** (Code shape): Whether existing callers keep working after the change. _I might say:_ "will old clients still work"
+- **Strangler pattern** (Code shape): Replace an old system piece by piece behind the same entry point. _I might say:_ "big rewrite", "rewrite from scratch"
+- **Debounce / throttle** (Data & state): Debounce: wait for quiet. Throttle: at most once per interval. _I might say:_ "searches on every keystroke", "too many requests while typing"
+- **Race condition** (Data & state): The result depends on which async thing finishes first. _I might say:_ "shows the wrong results", "old results flash in"
+- **Idempotent** (Data & state): Doing it twice has the same effect as doing it once. _I might say:_ "double charged", "double submit", "duplicate orders on retry"
+- **Cache invalidation / stale-while-revalidate** (Data & state): Show the cached copy right away, refresh it in the background. _I might say:_ "shows old data", "stale data", "blank while refetching"
+- **Eventual consistency** (Data & state): Every copy agrees eventually, just not instantly. _I might say:_ "my friend sees a different number"
+- **Cursor vs offset pagination** (Data & state): Cursor: "after this item", which is stable. Offset: "skip 40", which shifts when data changes. _I might say:_ "duplicate rows on next page", "items repeat when paging"
+- **Retry with backoff** (Reliability): Retry failures, waiting longer each time so you don't hammer a struggling service. _I might say:_ "keeps hammering the api", "spams retries"
+- **Graceful degradation** (Reliability): When one part fails, the rest keeps working. _I might say:_ "one thing breaks and the whole page dies"
+- **Fail fast / fail loud** (Reliability): Error out early and visibly rather than limping on with bad state. _I might say:_ "silently broken", "failed three steps later"
+- **Observability** (Reliability): Logs, metrics and traces, so you can tell why something happened. _I might say:_ "no idea why it broke", "cant debug prod"
+- **Regression** (Reliability): Something that used to work and now doesn't. _I might say:_ "this used to work"
+- **"Spike it"** (Asking for work): Quick and dirty, just to learn. Don't polish.
+- **"Production-ready"** (Asking for work): Tests, error handling, edge cases, polish.
+- **"Minimal diff"** (Asking for work): Touch as little as possible.
+- **"Root cause, not symptom"** (Asking for work): Find why it broke; don't just patch where it shows.
+- **"Timebox it"** (Asking for work): Stop at a fixed time and report back, finished or not.
+- **"Read-only / investigate only"** (Asking for work): Look and explain; change nothing.
+- **Fitts's law** (UX laws): Bigger, closer targets are faster to hit. It's the reason the main button on a page is usually the big one. _I might say:_ "hard to click", "tiny buttons", "fiddly"
+- **Hick's law** (UX laws): More choices means a slower decision. Trim or group options. _I might say:_ "too many choices", "menu is overwhelming"
+- **Jakob's law** (UX laws): People spend most of their time in other apps, so they expect yours to work the same way. _I might say:_ "not where i expect it", "weird navigation"
+- **Doherty threshold** (UX laws): Under about 400ms feels instant. Past that, show something happening. _I might say:_ "200ms feels long", "feels slow", "sluggish", "laggy clicks"
+- **Gestalt: proximity / similarity / common region** (UX laws): Things that are close, look alike or share a box read as one group. _I might say:_ "visually weird", "kinda confusing to look at", "looks disorganised", "cant tell what goes together"
+- **Miller's law / chunking** (UX laws): People hold a handful of things at once. Break info into chunks, like 415-555-0132. _I might say:_ "hard to read the number", "wall of info"
+- **Peak-end rule** (UX laws): People judge an experience by its best or worst moment and its ending.
+- **Tesler's law** (UX laws): Some complexity can't be removed, only moved. Either the code deals with it or the person using it does. _I might say:_ "who handles the complexity"
+- **Spacing scale / 8pt grid** (Layout): Pick spacing from a fixed set of steps (8, 16, 24…) so things line up and feel deliberate. _I might say:_ "too much whitespace between the text and the icon", "spacing looks off", "messy padding", "feels unpolished"
+- **Type scale** (Layout): Font sizes that step by a fixed ratio instead of being picked one at a time. _I might say:_ "font sizes are random", "text sizes feel off"
+- **Split view / master-detail** (Layout): A list on one side, the selected item on the other. _I might say:_ "list and details side by side", "like an email client"
+- **Breakpoint / container query** (Layout): The layout changes at certain widths. Container queries react to the box's width, not the screen's. _I might say:_ "breaks on mobile", "looks bad on small screens"
+- **Above the fold** (Layout): What's visible before any scrolling. _I might say:_ "have to scroll to see it"
+- **Sticky / scroll-linked** (Layout): Sticky stays pinned while you scroll. Scroll-linked changes as you scroll, like a shrinking header. _I might say:_ "header should stay at top"
+- **Hero section** (Layout): The big intro block at the top of a page.
+- **Bento grid** (Layout): A grid of tiles in mixed sizes, like a lunch box. _I might say:_ "apple style grid", "mixed size tiles"
+- **Design tokens** (Layout): Named values for colour, spacing, radius and so on, used instead of raw numbers. Change the token once and everything using it follows. _I might say:_ "colours are inconsistent", "change the brand colour everywhere"
+- **Name the style** (Style): Asking for "clean" or "modern" gets you whatever the default is. Naming an actual style gets a lot closer to what I had in mind. _I might say:_ "make it look clean", "make it modern"
+- **Neobrutalism** (Style): Thick black borders, hard offset shadows and loud flat colour. Looks like a zine.
+- **Glassmorphism** (Style): Frosted, translucent panels with background blur.
+- **Skeuomorphism** (Style): Imitating real materials: gradients, bevels, leather, paper.
+- **Swiss / minimal** (Style): Grid-driven, lots of whitespace, strong type, little decoration.
+- **Hover intent** (UI patterns): Wait a beat before opening on hover, so passing over doesn't trigger it. _I might say:_ "menu opens by accident"
+- **Pagination vs load more vs infinite scroll** (UI patterns): Three ways to show long lists. Infinite scroll kills the footer and your place in the list. _I might say:_ "load more", "endless scroll"
+- **Focus ring / focus-visible** (UI patterns): Show where keyboard focus is, but not on every mouse click. _I might say:_ "ugly outline on click", "cant see where i am with keyboard"
+- **Forgiving format** (UI patterns): Accept input however people type it and normalise it yourself. _I might say:_ "rejects my phone number", "strict input format"
+- **Visibility of system status** (UI patterns): Always show what's happening: saving, saved, failed, offline. _I might say:_ "i click it and nothing happens", "why is it so slow", "did it save", "is it doing anything"
+- **Drag handle / drop zone** (UI patterns): The cue that something can be dragged, and where it can land. _I might say:_ "drag and drop files"
+- **Wireframe → mockup → prototype** (Scope): Boxes and labels, then the real look, then something clickable. Say which fidelity you want. _I might say:_ "rough sketch", "just boxes", "clickable mock"
+- **Golden path** (Scope): The one recommended way to do something. It gets the polish; the other ways mostly just work.
+- **Guardrails** (Scope): Limits that stop people (or agents) from doing the wrong thing. _I might say:_ "stop it doing dumb things"
+- **Dogfooding** (Scope): Using your own product day to day, so you hit the annoying stuff before users do.

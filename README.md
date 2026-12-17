@@ -40,6 +40,7 @@ The model may reach for these on its own, and you can also call them by name.
 | [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Generate project-local `verify-<app>` harness + feature map |
 | [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | Keep that harness/map honest (source + live pass) |
 | [`unslop`](skills/unslop/SKILL.md) | Remove AI writing patterns and restore human voice in prose |
+| [`name-it`](skills/name-it/SKILL.md) | Turn a vague description into the precise term: "did you mean X?" |
 | [`teach-me`](skills/teach-me/SKILL.md) | Socratic tutoring to mastery, starting from unread material: show, predict, reveal, skill map, spaced review |
 | [`design-ui`](skills/design-ui/SKILL.md) | Design, build and review screens: layout, controls, wording, forms, charts |
 | [`a11y`](skills/a11y/SKILL.md) | Keyboard, focus, screen-reader, contrast and zoom checks for a UI |
