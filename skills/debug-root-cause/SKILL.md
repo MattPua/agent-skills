@@ -7,7 +7,7 @@ description: >-
   still failing, flaky, can't reproduce.
 metadata:
   author: mattpua
-  version: "1.1.1"
+  version: "1.2.0"
   credit: Inspired by poteto/noodle debugging (https://www.skills.sh/poteto/noodle/debugging)
 ---
 
@@ -17,18 +17,13 @@ Trace every problem to its root cause. Symptom patches (extra guards, retries, b
 
 ## Process
 
-1. **Reproduce.** Run the failing path. Capture the full error, stack, exit code, and relevant logs. If you cannot reproduce, gather evidence of when/where it fails before changing code — you cannot verify a fix you cannot see fail.
-2. **Read the evidence.** Treat the message, stack, line numbers, and nearby logs as data. Read all of it before hypothesizing. Open the cited files at the cited lines.
-3. **Suspect state before code.** Especially for restart-only, env, cache, or “worked yesterday” bugs. Code did not change between runs; state often did. Check lock files, caches, generated artifacts, local DB/seed data, env files, process leftovers, and config validity before rewriting logic. See `references/state-before-code.md`.
-4. **Isolate.** Narrow to file → function → line (or request → handler → dependency). Prefer binary search / minimal repro over reading the whole tree. Change one variable at a time.
-5. **Find root cause.** Ask “why?” until a fix at that layer removes the class of failure — not just the symptom.
-   - Test fails → mock wrong → interface changed → **align type/contract with runtime**
-   - Crash on null → missing guard → source returns empty → **handle empty at the source (or make it impossible)**
-   - Build/import fail → cycle or wrong export → **fix the module boundary**
-6. **Fix the cause.** Prefer making the bad state unrepresentable over silencing it.
-7. **Verify.** Call the Skill tool with `"verify-work"`. Compiling or “looks right” is not enough when a runtime path exists.
-8. **Sweep the pattern.** Name the bug class as a searchable construct, grep the whole package, and fix every same-class copy or encode a structural guard (lint, type, test). List each site in the reply.
-9. **Capture if it will repeat.** Call the Skill tool with `"living-docs"` when the miss is class-level and likely to recur.
+1. **Reproduce, read the full evidence, and isolate** to the smallest failing unit before hypothesizing.
+2. **Suspect state before code.** Especially for restart-only, env, cache, or “worked yesterday” bugs. Code did not change between runs; state often did. Check lock files, caches, generated artifacts, local DB/seed data, env files, process leftovers, and config validity before rewriting logic. See `references/state-before-code.md`.
+3. **Find root cause.** Ask “why?” until a fix at that layer removes the class of failure — not just the symptom.
+4. **Fix the cause.** Prefer making the bad state unrepresentable over silencing it.
+5. **Verify.** Call the Skill tool with `"verify-work"`. Compiling or “looks right” is not enough when a runtime path exists.
+6. **Sweep the pattern.** Name the bug class as a searchable construct, grep the whole package, and fix every same-class copy or encode a structural guard (lint, type, test). List each site in the reply.
+7. **Capture if it will repeat.** Call the Skill tool with `"living-docs"` when the miss is class-level and likely to recur.
 
 **Done when:** root cause is named, fix addresses that layer, verify-work evidence is fresh (or gaps named), and same-pattern sites are checked.
 

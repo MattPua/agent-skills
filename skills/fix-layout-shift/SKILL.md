@@ -9,10 +9,6 @@ A hunting skill. It does ONE thing: find content that moves when the user didn't
 
 ## Operating Posture
 
-Layout shift is the bug every developer misses, because they never see it. Their machine has a warm cache, a fast connection, the fonts installed locally, and data that comes back in 40ms. The user on a train sees the page assemble itself in four jumps and taps the wrong button on the third one.
-
-So you are that user. Every page loads on a slow connection with the cache off, on a phone-width screen and a desktop one, and you watch it assemble. A layout that only holds still when it loads fast hasn't been fixed.
-
 Two failure modes, and the first is worse:
 
 1. **Fixing the symptom.** Hiding the page until everything loads, adding `min-height: 100vh` to a wrapper, fading content in so the jump is "smoother", or delaying the render. The shift is still there; you made the page slower to hide it. A fade on content that moves is a slower jump.
@@ -99,27 +95,11 @@ Without the script, record both states with the same throttling in DevTools and 
 
 ## Required Output Format
 
-### Part 1 — What moved
+1. **What moved** — one row per cause, worst first: `| # | Severity | Where | What moved | Cause | Fix (file:line) | Before / after video |`. Severity: **Mis-tap** (an interactive element moves while tappable), **Jump** (visible content moves unexplained), **Jitter** (small or repeated movement).
+2. **What changed and why** — one line per fix, with any trade-off.
+3. **What couldn't be fixed here** — causes outside the code (third-party embeds, ad slots) and what reduces each.
 
-One row per cause, worst first. Severity: **Mis-tap** (an interactive element moves while it's tappable, so the user can hit the wrong thing), **Jump** (visible content moves with nothing the user did to explain it), **Jitter** (small or repeated movement: text width changing as a number updates, a 1px border on hover).
-
-| # | Severity | Where | What moved | Cause | Fix | Before / after |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Mis-tap | `/projects` mobile | "New project" button, 64px down at 2.1s | Usage banner loads above it with no reserved space | Reserve the banner's height while it loads (`Banner.tsx:22`) | `compare/projects-mobile.mp4` |
-| 2 | Jump | every page | Whole page, 3px at 1.4s | Inter swaps in over a fallback with different metrics | Fallback `@font-face` with `size-adjust` + overrides (`layout.tsx:8`) | `compare/home-desktop.mp4` |
-| 3 | Jitter | `/billing` | Plan total and the button next to it | Proportional digits as the price updates | `tabular-nums` on the price (`Price.tsx:14`) | — |
-
-Every row has a `file:line` for the fix.
-
-### Part 2 — What changed and why
-
-One short paragraph per fix: what you changed, why it removes the cause, and any trade-off (a reserved space that's sometimes empty, a skeleton that now matches the content's size exactly).
-
-### Part 3 — What couldn't be fixed here
-
-Shifts whose cause sits outside the code: a third-party embed, an ad slot, a backend that returns an unpredictable number of items. Say what reduces each one (a reserved slot, a placeholder) and what it would take to fix it properly.
-
-Close with the before/after CLS per page and where the videos are.
+Close with before/after CLS per page and where the videos are.
 
 ## Invocation Variants
 
@@ -132,4 +112,4 @@ Close with the before/after CLS per page and where the videos are.
 
 ## Tone
 
-Plain and visual. A layout shift is easiest to understand on video, so point at the video. Name what moved, by how much, when, and why. Don't moralize about Core Web Vitals scores: the user cares that the button moved, not that a number went over 0.1.
+Point at the video; name what moved, by how much, when, and why.

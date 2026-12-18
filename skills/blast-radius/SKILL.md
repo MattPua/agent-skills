@@ -3,7 +3,7 @@ name: blast-radius
 description: "Find what a change could break outside its own diff before it ships, and prove the one fact it's safe because of by running real code. Use before merging a change that touches a shared type, a URL or slug scheme, a DB schema or migration, a public API or response shape, a config or feature flag, or anything other code reads by value rather than by symbol; also for \"what could this break\" or a small diff you don't trust."
 metadata:
   author: mattpua
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # blast-radius
@@ -12,15 +12,7 @@ Find what a change breaks somewhere else, before it ships. Listing callers is no
 
 ## When it's worth running
 
-Run it when the change alters something other code depends on **by value**, not just by name:
-
-- a shared type or response shape (fields added, removed, or made optional)
-- how a URL, slug, key, or ID is built
-- a DB column, table, migration, or backfill
-- a config value, env var, or feature flag
-- a public or internal API that another app or service calls
-
-Skip it for changes whose effects stay inside the diff (copy, styling, a private helper with one caller).
+Run it when other code depends on the change **by value**, not just by name. Skip it for changes whose effects stay inside the diff (copy, styling, a private helper with one caller).
 
 ## Don't trust your own writeup
 

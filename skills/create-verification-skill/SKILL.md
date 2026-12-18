@@ -70,6 +70,6 @@ In the project's verify-work addons (Tools → Verify skills), name this `verify
 
 ## 6. Offer maintenance
 
-Point at **maintain-verification-skill** for map drift. Suggest cadence only if asked.
+Point at **maintain-verification-skill** for map drift. Suggest a cadence when one fits.
 
 **Done when:** skill + feature map exist, one feature proven live, evidence retained after cleanup, verify-work table/rule references the harness when applicable.

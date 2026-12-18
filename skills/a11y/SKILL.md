@@ -3,7 +3,7 @@ name: a11y
 description: "Check and fix accessibility in a UI: keyboard use, focus, screen-reader names, contrast, color-only meaning, reduced motion, zoom. Use when building or reviewing a screen, dialog, form or custom control, or when asked for an accessibility or a11y pass. For layout and wording use design-ui."
 metadata:
   author: mattpua
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # a11y
@@ -17,23 +17,18 @@ The project's component library comes first: a library dialog, menu or select al
 ### Keyboard
 
 - Every action works with the keyboard alone: Tab reaches it, Enter or Space runs it, in a visual order.
-- Use real elements: `button` for actions, `a` for navigation, `label` tied to each input. A clickable `div` needs a role, `tabIndex` and key handlers, so prefer the element.
 - Esc closes dialogs, popovers and menus. Arrow keys move inside menus, tabs, listboxes and grids.
-- No keyboard trap, except inside an open modal.
 
 ### Focus
 
-- Focus is always visible (`:focus-visible`), never removed without a replacement.
 - A dialog moves focus inside on open, traps it while open, and returns it to the trigger on close.
 - After a delete, route change or inline load, focus lands somewhere sensible, not on `body`.
 
 ### Names and announcements
 
 - Every control has an accessible name that matches its visible label. Icon-only controls use `aria-label`.
-- Images that carry meaning have alt text; decorative ones have `alt=""`.
 - Errors are tied to their field (`aria-describedby`, `aria-invalid`) and say how to fix it.
 - Status changes that appear without a focus move (toasts, "saved", results counts) use a live region.
-- One `h1` per page, headings in order, landmarks (`main`, `nav`) present.
 
 ### Seeing it
 

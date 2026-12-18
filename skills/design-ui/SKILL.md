@@ -3,7 +3,7 @@ name: design-ui
 description: "Design, build or review a UI: layout, controls, wording, forms, phone and desktop, charts. Use when adding or changing a screen or component, when a UI looks off, cluttered or confusing, or for a redesign. For motion use animate; for worst-case data use break-ui; for keyboard and screen readers use a11y."
 metadata:
   author: mattpua
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # design-ui
@@ -14,11 +14,9 @@ The project's design doc and UI rules come first; this skill fills what they don
 
 ## Before building
 
-1. **Read** the project's design doc or UI rules.
-2. **Open the closest existing screen.** Match its header, controls, layout, empty state and icon states. A visible difference between siblings needs a reason you can name.
-3. **Search the component library** and use what it has: buttons, dialogs, popovers, tooltips, selects, list rows.
-4. **State the screen's job** in one sentence: who is here and the one thing they came to do. That thing is on the first screen and is the loudest.
-5. **A real design choice** (several layouts that would each work) → Call the Skill tool with `"prototype"`. A redesign changes structure and usefulness; bigger type and new colors are a restyle.
+1. **Open the closest existing screen.** Match its header, controls, layout, empty state and icon states. A visible difference between siblings needs a reason you can name.
+2. **State the screen's job** in one sentence: who is here and the one thing they came to do. That thing is on the first screen and is the loudest.
+3. **A real design choice** (several layouts that would each work) → Call the Skill tool with `"prototype"`. A redesign changes structure and usefulness; bigger type and new colors are a restyle.
 
 ## Rules
 

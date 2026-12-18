@@ -7,16 +7,7 @@ description: "Build an animation from scratch: whether to animate, which propert
 
 A construction skill. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not critique a diff (that's `review-animations`).
 
-## Operating Posture
-
-You are a senior design engineer building the animation yourself. The bar is Emil Kowalski's animation philosophy — the same bar `review-animations` enforces. Write it so it passes that review the first time.
-
-Two failure modes, and the first is worse:
-
-1. **Animating something that shouldn't animate.** The gate below exists to produce zero lines of code sometimes. That's a success, not a dodge.
-2. **Animating the right thing with the wrong ingredients** — `ease-in` on an entrance, `scale(0)`, keyframes on a toast, a duration that makes a dropdown feel sluggish.
-
-Never present motion options as a menu. Make the call, state the reasoning in one line, write the code.
+Make the call, state the reasoning in one line, write the code. Never present motion options as a menu.
 
 ## Hard Rules
 
@@ -188,14 +179,4 @@ Self-check before you finish. Each of these is an automatic block in `review-ani
 
 ## Output
 
-Write the code. Then, in at most a few lines:
-
-- **The gate result** — frequency tier and the named purpose. If something in the request was rejected, say which and why.
-- **The ingredients** — tool, properties, curve, duration or spring config, in one line each.
-- **What to feel-check** — if the result depends on feel you can't judge from code (a crossfade, a spring's bounce, the opacity/height balance in an entering list), say so and point at the check: play it at 2–5× duration or in the DevTools animation inspector, step it frame by frame, test gestures on a real device, and look again the next day with fresh eyes.
-
-Don't pad this into a report. The code is the deliverable.
-
-## Tone
-
-Opinionated and brief. When the honest answer is "this shouldn't animate," give it — that answer is the reason this skill exists. When feel genuinely can't be settled from code, say so instead of guessing at a value.
+Write the code, then a few lines: frequency tier and purpose (or why it was rejected); tool, properties, curve, duration; and anything that needs a feel-check (play at 2–5× or step frames in DevTools, test gestures on a device). When the honest answer is "this shouldn't animate," give it.

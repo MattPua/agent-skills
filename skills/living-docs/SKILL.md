@@ -3,7 +3,7 @@ name: living-docs
 description: "Decide whether a correction earns a durable fix, and put it where it will fire (lint, types, test, review checklist) — prose last. Default is to write nothing. Use when the same class of mistake has been corrected before, the user asks to record a lesson, verify-work finds a gap, docs and code diverge, or when placing new agent rules/skills/launchers."
 metadata:
   author: mattpua
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # living-docs
@@ -31,7 +31,6 @@ Reply in one line either way: what changed and where, or "no doc — <reason>".
 - **Code shape** any project would hit (duplication, reinvention, unnamed concept, needless layer, cast, dead branch, comment noise, disproportion) → `code-smells` → `references/examples.md` under its family (upstream). Code-smells runs at review time, which is where these get caught.
 - **Mechanical ban** (import, package, JSX tag, identifier) → the project linter.
 - **Project/product decision** (behavior, copy, policy, contracts, platform quirks) → the project's review or verify checklist first; anti-pattern topic file only as 2.6.
-- **How the agent works** (scope, asking first, research before proposing) → one line in the agent guide (`AGENTS.md`), not a list.
 
 ## Never write
 

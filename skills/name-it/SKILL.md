@@ -3,7 +3,7 @@ name: name-it
 description: "Suggest the precise term when the user describes something vaguely (\"it jumps\", \"feels slow\", \"too much whitespace\", \"nothing happens when I click\"), as a short \"did you mean X?\" line before doing the work. Use whenever a request describes a UI, UX, motion, layout, code-shape or reliability problem in plain words instead of naming it, or when they ask \"what's the word for…\"."
 metadata:
   author: mattpua
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # name-it
@@ -25,4 +25,4 @@ Give the best term, a one-line meaning, and up to two near misses with how they 
 
 ## Keep the list growing
 
-A term you suggested that isn't in `references/terms.md` and they accepted → mention it could be added to the term list. Don't edit the page unless asked.
+A term you suggested that isn't in `references/terms.md` and they accepted → add it to the term list yourself.
