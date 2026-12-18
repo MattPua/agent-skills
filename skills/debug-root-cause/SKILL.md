@@ -7,7 +7,7 @@ description: >-
   still failing, flaky, can't reproduce.
 metadata:
   author: mattpua
-  version: "1.2.0"
+  version: "1.3.0"
   credit: Inspired by poteto/noodle debugging (https://www.skills.sh/poteto/noodle/debugging)
 ---
 
@@ -17,7 +17,7 @@ Trace every problem to its root cause. Symptom patches (extra guards, retries, b
 
 ## Process
 
-1. **Reproduce, read the full evidence, and isolate** to the smallest failing unit before hypothesizing.
+1. **Reproduce, read the full evidence, and isolate** to the smallest failing unit before hypothesizing. Intermittent → suspect a race condition; a regression → bisect against the last good commit.
 2. **Suspect state before code.** Especially for restart-only, env, cache, or “worked yesterday” bugs. Code did not change between runs; state often did. Check lock files, caches, generated artifacts, local DB/seed data, env files, process leftovers, and config validity before rewriting logic. See `references/state-before-code.md`.
 3. **Find root cause.** Ask “why?” until a fix at that layer removes the class of failure — not just the symptom.
 4. **Fix the cause.** Prefer making the bad state unrepresentable over silencing it.

@@ -3,7 +3,7 @@ name: design-ui
 description: "Design, build or review a UI: layout, controls, wording, forms, phone and desktop, charts. Use when adding or changing a screen or component, when a UI looks off, cluttered or confusing, or for a redesign. For motion use animate; for worst-case data use break-ui; for keyboard and screen readers use a11y."
 metadata:
   author: mattpua
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # design-ui
@@ -31,15 +31,19 @@ The project's design doc and UI rules come first; this skill fills what they don
 
 ### Placement
 
-- Actions sit where people already look: sign out in the account menu, a section's main action in its header, a control next to what it changes.
-- A small task opens a popover or dialog in place.
+- Jakob's law: controls sit where other apps and the rest of the product put them.
+- Gestalt proximity: a control sits next to what it changes; related things group, unrelated ones separate.
+- Fitts's law: frequent and primary targets are big and close.
+- Overlay ladder: tooltip → popover → toast → drawer → modal; pick the lightest that works. No toast for a minor confirmation.
 - Every screen shows where you are and how to get out.
 
 ### Say it once
 
 - An icon, badge or line that repeats the words beside it, or reads the same on every row, goes.
-- A badge marks only the one thing that must stand out.
-- Show the common path; disclose detail on demand.
+- Visual hierarchy: one thing is loudest; a badge marks only what must stand out.
+- Progressive disclosure: show the common path, detail on demand.
+- Hick's law: fewer choices; sensible defaults so most people change nothing, with an escape hatch for the rest.
+- Tesler's law: complexity that can't go away is absorbed by the system, not the user.
 
 ### Controls
 
@@ -53,8 +57,8 @@ The project's design doc and UI rules come first; this skill fills what they don
 
 ### Feedback and forms
 
-- Every action ends in a visible result: progress while it runs, then success or an error. One toast per event.
-- Loading under ~300ms shows no spinner; longer waits keep the layout steady (skeleton, reserved space).
+- Visibility of system status: every action shows progress, then success or an error.
+- Doherty threshold: under ~400ms no spinner; longer shows progress with a steady layout (skeleton loader, reserved space).
 - An optimistic update that fails rolls back visibly and says so.
 - A disabled control says why.
 - Save stays on screen in long forms.
@@ -89,4 +93,4 @@ Then, when they apply: a screen that renders data → Call the Skill tool with `
 
 ## Review mode
 
-Asked to review, or run as a specialist: apply the rules and the four questions to the changed screens, plus hard-coded colors, spacing or font sizes where the project has tokens, edit nothing, and report one row per problem: where, what the person experiences, fix.
+Asked to review, or run as a specialist: apply the rules and the four questions to the changed screens, plus hard-coded colors, spacing or font sizes off the design tokens / spacing scale, edit nothing, and report one row per problem: where, what the person experiences, fix.

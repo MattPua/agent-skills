@@ -3,7 +3,7 @@ name: critique-me
 description: "Pre-merge review and fixer for a diff or PR: triage, apply clear fixes, report what's left. Use before merging or committing a non-trivial change, after finishing a feature or multi-file fix, before pushing fixes for PR review comments, or when the user asks for a review or critique."
 metadata:
   author: mattpua
-  version: "1.24.0"
+  version: "1.25.0"
 ---
 
 # critique-me
@@ -52,7 +52,7 @@ Matched specialists are **required**, not optional. A matched specialist that di
 | Specialist | Runs when the diff… | Checklist |
 | --- | --- | --- |
 | Blast radius | changes a shared type/response shape, URL/slug/key scheme, schema/migration/backfill, public API, flag | `blast-radius` skill |
-| Assumptions | changes behavior (any non-trivial logic, state, persistence or async code) | triage → Assumptions. Lists what the code silently assumes, then breaks each one |
+| Assumptions | changes behavior (any non-trivial logic, state, persistence or async code) | triage → Assumptions: breaks each silent assumption (race condition, idempotency, eventual consistency, breaking change) |
 | Performance | adds loops, renders, queries or exports over collections, or a cache, LLM or network call | triage → Performance, and → Optional steps and paid calls for the latter |
 | Security | touches auth, public endpoints, keys/tokens, uploads, outbound fetches, data exposure, or writes data that another surface reads (logs, audit/activity feeds, analytics events, search/system tables) | triage → Threat model → `references/security.md` |
 | Tests | changes branching logic, or adds/changes tests | `write-tests` skill (value gate), else triage → Tests |

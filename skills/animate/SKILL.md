@@ -112,7 +112,7 @@ Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or 
 | Modals, drawers | 200–500ms |
 | Marketing / explanatory | Can be longer |
 
-**UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions.** A 180ms dropdown feels more responsive than a 400ms one.
+**UI animations stay under 300ms** (modals, drawers, sheets, toasts excepted): perceived performance, and well inside the Doherty threshold (~400ms).
 
 **Reach for a spring instead** when the motion is drag with momentum, an element that should feel alive, a gesture the user can interrupt or reverse, or decorative mouse-tracking:
 
@@ -142,7 +142,7 @@ Ships with the animation, every time.
 @keyframes fade { from { opacity: 0; } }
 
 @media (hover: hover) and (pointer: fine) {
-  .element:hover { transform: scale(1.05); } /* touch fires false hovers on tap */
+  .element:hover { transform: scale(1.05); } /* touch fires false hovers on tap; menus opening on hover need hover intent (short delay) */
 }
 ```
 

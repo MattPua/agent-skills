@@ -48,6 +48,7 @@ Assemble a single worst-case fixture next to the existing demo data, shaped exac
 Also cover the cases that aren't one dataset:
 
 - **Empty**: zero items, the no-results state.
+- **Status**: visibility of system status (loading as a skeleton loader, saving, saved, failed, offline).
 - **One**: a single item, and every count at exactly 1 (pluralization).
 - **Huge**: the realistic upper bound for list length (1,000+ rows if the list is unpaginated, since that's a performance break as well as a visual one).
 
