@@ -15,6 +15,7 @@ paths: ["**/*.ts", "**/*.tsx"]
 | Schemas before guards | Before hand-writing a property-by-property type guard, use the repository's runtime schema library and infer the type from the schema, such as `z.infer`. |
 | No `as` casts | Every `as` is a runtime crash waiting. Cast only after validation. |
 | Narrowing hierarchy | Discriminant switch > `in` operator > `typeof`/`instanceof` > user-defined type guard > `as`. |
+| No defensive `typeof` | Trust the type. `typeof`/`instanceof`/`Array.isArray` only where the value is really untyped (`unknown`, parsed JSON, a primitive union the type declares) or after a schema would be overkill. On an already-typed value it is a Type lie: fix the type instead. |
 | Type guards | Must verify the claim. A lying guard is worse than `as` because the bug hides behind a name that says it's safe. Name them `isX` or `hasX`. |
 | Exhaustiveness | Inline `const _exhaustive: never = x;` in default arms so the compiler errors when a new variant is added. |
 | `satisfies` over `as` | Validates the value without widening literal types. |
