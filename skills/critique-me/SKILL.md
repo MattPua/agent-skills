@@ -3,7 +3,7 @@ name: critique-me
 description: "Pre-merge review and fixer for a diff or PR: triage, apply clear fixes, report what's left. Use before merging or committing a non-trivial change, after finishing a feature or multi-file fix, before pushing fixes for PR review comments, or when the user asks for a review or critique."
 metadata:
   author: mattpua
-  version: "1.25.0"
+  version: "1.27.0"
 ---
 
 # critique-me
@@ -35,6 +35,19 @@ Auto-fix clear, local issues in changed application code. Prefer simplify over a
 
 Clear bugs are fixed, not parked under "needs your OK" — only Smells findings wait for confirmation.
 
+## Repeat rounds
+
+When asked to run until clean ("until no feedback left"), the invoking agent runs each round in a fresh subagent and stops by this rule, not at zero findings.
+
+- **Round 1** covers the full scope with every matched specialist.
+- **Later rounds** cover only what the previous round's fixes changed, plus the code that calls it. Pass on the findings already fixed or declined so they aren't raised again.
+- **Stop** after a round where every matched specialist ran and nothing Critical or Warning was found. Fix that round's small findings, verify, and don't start another round for them.
+- **A round that skipped a matched specialist is never clean**, even with 0 findings. Run the missing specialists before stopping.
+- **After 4 rounds** with Critical or Warning findings still coming, stop and report the pattern: the fixes or the design are the problem, not the number of reviews.
+- **No edits during a round.** Hold other changes to the files under review until it reports.
+
+Report findings per round and why the loop stopped.
+
 ## Specialists
 
 Matched specialists are **required**, not optional. A matched specialist that didn't run, or came back without evidence, is a **Warning** — never a footnote.
@@ -47,10 +60,11 @@ Matched specialists are **required**, not optional. A matched specialist that di
 - **Skip all** only for docs-only, copy/style-only, or diffs under ~50 changed lines that hit none of the never-skip items; run the in-process checks only, and name in the report each never-skip item you checked for. Tests-only diffs skip every specialist except Tests.
 - **Tests reads whole files.** The Tests specialist gets every touched test file in full, not just the hunks, and runs `write-tests` → Overlap across it. Duplication builds up across rounds; a hunk-only review never sees it. Overlapping existing tests in a touched file are in scope (exception to Only changed code).
 
-**Subagents** (parallel, own context): Smells, Blast radius, Security. Every other matched specialist runs in-process, one combined pass, after you've read the full files.
+**Subagents** (parallel, own context): Bug hunt (two), Smells, Blast radius, Security. Every other matched specialist runs in-process, one combined pass, after you've read the full files.
 
 | Specialist | Runs when the diff… | Checklist |
 | --- | --- | --- |
+| Bug hunt | changes behavior (any non-trivial logic, state, persistence or async code) | See Bug hunt below |
 | Blast radius | changes a shared type/response shape, URL/slug/key scheme, schema/migration/backfill, public API, flag | `blast-radius` skill |
 | Assumptions | changes behavior (any non-trivial logic, state, persistence or async code) | triage → Assumptions: breaks each silent assumption (race condition, idempotency, eventual consistency, breaking change) |
 | Performance | adds loops, renders, queries or exports over collections, or a cache, LLM or network call | triage → Performance, and → Optional steps and paid calls for the latter |
@@ -64,6 +78,15 @@ Matched specialists are **required**, not optional. A matched specialist that di
 | Smells | touches 2+ files or adds 50+ lines (any non-trivial diff) | `code-smells` skill — reads changed files whole, side by side, for code that looks right but isn't: what a human reviewer would definitely point out and the agent's own pass keeps missing. Always its own subagent |
 
 The project binding maps each specialist to an installed agent or skill; unmapped ones use the checklist above in a generic subagent.
+
+## Bug hunt
+
+Two `reviewer` subagents read the whole diff with the same brief, in parallel, on **two different models**: the strongest available and a small, fast one. Different models miss different bugs; a second run of the same model mostly repeats the first.
+
+- Brief both with the scope, the base to compare against and the claim. Don't pass on your own suspicions or the other reviewer's findings.
+- Merge the two lists. A finding only one of them reported counts the same as one both did.
+- **Check each finding against the code before fixing it**, including whether something upstream already prevents it (validation, a limit, a constraint). Drop the ones that don't hold and say so in the report.
+- Only one model available → run one reviewer. No subagents → one pass in-process. Name either in the report.
 
 ## Claim check
 

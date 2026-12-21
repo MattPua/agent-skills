@@ -62,6 +62,10 @@ Reach this by name (slash / picker). The model will not auto-fire it.
 
 Default for nontrivial work: **`/do-it`**. The agent also picks it on its own for non-trivial tasks. It routes bug-fix / feature / investigation / pre-merge / docs / verification-harness / figure-it-out and calls leaf skills for you.
 
+## Subagent roles (Claude Code)
+
+`do-it` and `critique-me` delegate to four roles: `scout`, `worker`, `builder` and `reviewer`. To install them, copy [`skills/do-it/templates/agents/`](skills/do-it/templates/agents/) into `~/.claude/agents/`. Each file sets its model; change it there. Other harnesses can skip this: the skills fall back to generic subagents.
+
 ## Project adoption
 
 1. Install the skills.

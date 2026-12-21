@@ -61,6 +61,7 @@ Map each critique-me specialist to what this repo has installed (agent, skill, o
 
 | Specialist | Agent / skill here | Extra project checks |
 | --- | --- | --- |
+| Bug hunt | `reviewer`, on two different models | |
 | Blast radius | `blast-radius` | |
 | Security | `{{security-agent}}` | |
 | Tests | `{{test-agent}}` | `{{test-extra}}` |
