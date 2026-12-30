@@ -3,7 +3,7 @@ name: design-ui
 description: "Design, build or review a UI: layout, controls, wording, forms, phone and desktop, charts. Use when adding or changing a screen or component, when a UI looks off, cluttered or confusing, or for a redesign. For motion use animate; for worst-case data use break-ui; for keyboard and screen readers use a11y."
 metadata:
   author: mattpua
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # design-ui
@@ -16,7 +16,7 @@ The project's design doc and UI rules come first; this skill fills what they don
 
 1. **Open the closest existing screen.** Match its header, controls, layout, empty state and icon states. A visible difference between siblings needs a reason you can name.
 2. **State the screen's job** in one sentence: who is here and the one thing they came to do. That thing is on the first screen and is the loudest.
-3. **A real design choice** (several layouts that would each work) → Call the Skill tool with `"prototype"`. A redesign changes structure and usefulness; bigger type and new colors are a restyle.
+3. **A real design choice** (several layouts that would each work) → *if installed*, Call the Skill tool with `"prototype"`; otherwise build two or three to compare and let the user pick. A redesign changes structure and usefulness; bigger type and new colors are a restyle.
 
 ## Rules
 
@@ -87,7 +87,7 @@ Screenshot the real screen at phone and desktop width, plus hover, open, loading
 3. Does it match the same thing elsewhere in the app?
 4. Can a line, icon or block be deleted?
 
-Then, when they apply: a screen that renders data → Call the Skill tool with `"break-ui"`. Content that loads async → Call the Skill tool with `"fix-layout-shift"`. New controls, dialogs or forms → Call the Skill tool with `"a11y"`. Motion → Call the Skill tool with `"review-animations"`.
+Then, when they apply and the skill is installed: a screen that renders data → Call the Skill tool with `"break-ui"`. Content that loads async → Call the Skill tool with `"fix-layout-shift"`; without it, reserve the space so nothing moves when it arrives. New controls, dialogs or forms → Call the Skill tool with `"a11y"`. Motion → Call the Skill tool with `"review-animations"`.
 
 **Done when:** every question passes on each screenshot, or you name the state you couldn't capture.
 

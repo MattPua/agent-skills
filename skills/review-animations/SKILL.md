@@ -13,7 +13,7 @@ Default to flagging; approval is earned. For the full rule catalog (easing curve
 
 Every animation in the diff is measured against these. A violation is a finding.
 
-1. **Justified, frequency-appropriate motion.** Apply the frequency gate and purpose list from `animate` (steps 1–2). Animation on a keyboard or 100+/day action, or with no nameable purpose, is a block.
+1. **Justified, frequency-appropriate motion.** Apply the frequency table and list of valid purposes in [STANDARDS.md](STANDARDS.md). Animation on a keyboard or 100+/day action, or with no nameable purpose, is a block.
 
 2. **Responsive easing.** Entering/exiting elements use `ease-out` or a strong custom curve. `ease-in` on UI is a block — it delays the moment the user watches most. Built-in CSS easings are too weak; expect custom cubic-beziers. Exception: Sonner-style toasts use 400ms `ease`.
 
