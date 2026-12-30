@@ -30,6 +30,7 @@ The model may reach for these on its own, and you can also call them by name.
 
 | Skill | What it does |
 | --- | --- |
+| [`do-it`](skills/do-it/SKILL.md) | Single entry: pick a playbook, run the leaf skills, then review, improve and commit |
 | [`verify-work`](skills/verify-work/SKILL.md) | Prove changes with concrete runtime evidence before claiming done |
 | [`living-docs`](skills/living-docs/SKILL.md) | Capture repeating lessons as anti-patterns the same turn as the fix |
 | [`write-tests`](skills/write-tests/SKILL.md) | Write or prune tests so each one names the regression it catches |
@@ -52,15 +53,7 @@ The model may reach for these on its own, and you can also call them by name.
 | [`how`](skills/how/SKILL.md) | Explain how a subsystem works and where code should live |
 | [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript conventions, loaded for .ts/.tsx files |
 
-## User-invoked
-
-Reach this by name (slash / picker). The model will not auto-fire it.
-
-| Skill | What it does |
-| --- | --- |
-| [`do-it`](skills/do-it/SKILL.md) | Single entry — pick a playbook; leaf skills run as steps |
-
-Default for nontrivial work: **`/do-it`**. The agent also picks it on its own for non-trivial tasks. It routes bug-fix / feature / investigation / pre-merge / docs / verification-harness / figure-it-out and calls leaf skills for you.
+Default for nontrivial work: **`/do-it`**. The agent also picks it on its own for non-trivial tasks. It routes bug-fix / feature / investigation / pre-merge / docs / verification-harness / figure-it-out and calls leaf skills for you, then finishes the job: review, one improvement pass, recheck and commit. It asks before pushing.
 
 ## Subagent roles (Claude Code)
 
