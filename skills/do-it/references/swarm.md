@@ -27,7 +27,7 @@ A subagent knows only what the brief says. Include the goal, the files it may to
 
 ## Running several
 
-- **One writer per file.** Split parallel writers by file. If they must overlap, give each its own git worktree or run them one after another.
+- **One writer per file.** Split parallel writers by file. If they must overlap, give each its own git worktree or run them one after another. A worktree that also needs a running app can be heavy: pick a mode from `playbooks/batch.md` → Weigh the stack first.
 - **Nobody edits code under review** until the reviewers report.
 - **Only the main agent** commits, pushes, stashes or switches branches.
 

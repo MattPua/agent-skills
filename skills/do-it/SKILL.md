@@ -1,9 +1,9 @@
 ---
 name: do-it
-description: "Single entry for rigorous work: picks a playbook (bug fix, feature, investigation, pre-merge, docs lesson, verification harness), runs the leaf skills, then reviews, improves and commits. Use at the start of any change bigger than a small tweak, and for any investigation or pre-merge review, even when the user just describes the task without naming a skill. Skip for one-line edits, config tweaks, and quick questions."
+description: "Single entry for rigorous work: picks a playbook (bug fix, feature, batch of tasks, investigation, pre-merge, docs lesson, verification harness), runs the leaf skills, then reviews, improves and commits. Use at the start of any change bigger than a small tweak, and for any investigation or pre-merge review, even when the user just describes the task without naming a skill. Skip for one-line edits, config tweaks, and quick questions."
 metadata:
   author: mattpua
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
 # do-it
@@ -25,6 +25,7 @@ One entry point. Match the task to a playbook, then follow it. Leaf skills fire 
 | --- | --- | --- |
 | Bug fix | Defect to reproduce, root-cause, fix, prove | `playbooks/bug-fix.md` |
 | Feature | New or changed behavior | `playbooks/feature.md` |
+| Batch | Several separate tasks handed over at once | `playbooks/batch.md` |
 | Investigation | Read-only: how/why/are we sure | `playbooks/investigation.md` |
 | Pre-merge | Review (and fix) a diff or PR before merge | `playbooks/pre-merge.md` |
 | Docs lesson | Capture a repeating lesson into agent docs | `playbooks/docs-lesson.md` |

@@ -53,7 +53,7 @@ The model may reach for these on its own, and you can also call them by name.
 | [`how`](skills/how/SKILL.md) | Explain how a subsystem works and where code should live |
 | [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript conventions, loaded for .ts/.tsx files |
 
-Default for nontrivial work: **`/do-it`**. The agent also picks it on its own for non-trivial tasks. It routes bug-fix / feature / investigation / pre-merge / docs / verification-harness / figure-it-out and calls leaf skills for you, then finishes the job: review, one improvement pass, recheck and commit. It asks before pushing.
+Default for nontrivial work: **`/do-it`**. The agent also picks it on its own for non-trivial tasks. It routes bug-fix / feature / batch / investigation / pre-merge / docs / verification-harness / figure-it-out and calls leaf skills for you, then finishes the job: review, one improvement pass, recheck and commit. It asks before pushing.
 
 ## Subagent roles (Claude Code)
 
