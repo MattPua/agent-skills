@@ -39,24 +39,33 @@ Work one invariant at a time:
 - **State machines** — skip a step, go backwards, replay a finished flow. Step 2 of 3 fails: is step 1 undone?
 - **Check-then-act** — non-atomic checks under concurrency (double approve, double spend, lost update, limit exceeded).
 - **Numbers** — negative, zero, overflow, precision loss, string/number coercion.
-- **Wrong check** — not "is there a permission check" but "is it the right one for this rule?" Can a different operation reach the same effect without it?
+- **Wrong check** — not "is there a permission check" but "is it the right one for this rule?" Can a different operation reach the same effect without it? Don't rely on edge/proxy middleware as the sole auth boundary — enforce at the data-access layer or handler too. Password, email, and MFA changes must require fresh re-authentication proof on every path that mutates sign-in details.
+- **OIDC / JWT claims** — verifying signature without binding `iss`, `aud`, `alg`, and `email_verified`, or auto-linking accounts by unverified email across providers.
+- **Mass assignment & over-fetching** — spreading request bodies into DB writes (`...body`) so callers set privileged fields (`role`, `verified`, `tenantId`, `credits`), or returning whole DB rows/relations and relying on the client to hide fields.
+- **Normalization & parser differentials** — checking a value before normalizing it (Unicode NFKC, case-folding, URL decoding, trailing slashes) when the DB, router, or cache normalizes it differently.
 - **Trusted storage** — data assumed safe because it was validated on the way in. Could another path have written it?
 - **Time** — expiry at the exact boundary, clock skew, timezone mismatch between components.
 - **Defaults** — posture when config is missing, a flag is off, a dependency is down, or a migration is half done.
 
 ### Feature abuse
 
-- **Export / backup** — includes data above the caller's access, other users' data, deleted or draft content.
+- **Export / backup** — includes data above the caller's access, other users' data, deleted or draft content; user-controlled CSV/spreadsheet cells starting with `=`, `+`, `-`, `@`, `\t`, or `\r` executing as formulas (escape without breaking re-import).
 - **Import / restore** — overwrites existing data, skips the normal validation or permission model.
-- **Search / filter / sort** — reveals that hidden records exist, or leaks a hidden field through ordering.
+- **Search / filter / sort** — reveals that hidden records exist, leaks a hidden field through ordering, or lets user-controlled ORM filter/sort/`include` objects traverse relations into sensitive fields.
 - **Enumeration** — different status, message, timing, or size for "not found" vs "no access"; invite, reset, and signup flows.
-- **Preview / share tokens** — scoped to one item or unlock more; drafts reachable through search, feeds, or listing endpoints; cache headers that let a CDN serve private content.
-- **Webhooks / callback URLs** — server fetches a user URL; checked against internal targets, and still checked after a redirect?
+- **Preview / share tokens** — scoped to one item or unlock more; drafts reachable through search, feeds, or listing endpoints; cache headers, unkeyed headers (`X-Forwarded-Host`), or path confusion that let a CDN/framework cache serve private or poisoned content; broad cookie `Domain` scoping enabling subdomain cookie tossing.
+- **File uploads** — untrusted filenames/paths (`../`), trusting `Content-Type` instead of sniffing bytes, serving uploaded SVG/HTML inline on the app's own origin (stored XSS), or missing size/decompression-bomb caps.
+- **Webhooks / callback URLs** — server fetches a user URL; checked against internal targets, and still checked after a redirect? Also check user input interpolated into upstream API paths (`../`) and `Link`/`next` pagination URLs followed with auth headers (host must stay pinned).
+- **Realtime / WebSocket channels** — per-channel subscribe/presence authz checked on private rooms, not just HTTP endpoints, and read vs. write/presence permissions kept distinct.
+- **Outbound mail & cost amplification** — every path that sends email or triggers expensive work (`register`, `forgot-password`, email change, claim, media transforms) has an atomic rate limit (record before send) and can't be bypassed via sibling routes or email alias variants (`user+1@`).
+- **Lockout DoS** — account-only rate limits or reset flows that let a stranger exhaust the owner's tries or invalidate their active tokens.
+- **Consent / approval UI spoofing** — OAuth or permission screens lead with verified identity (redirect host/origin), not attacker-controlled display names, and scope client caches per signed-in user.
+- **Unbounded header / metadata parsing** — untrusted headers, cookies, or trace/metadata fields parsed without length or entry-count caps (remote CPU/memory DoS).
 
 ### Chained and second-order
 
 - **Stored, then reused** — a slug becomes a path, a field name a JSON path, a stored string a URL, regex, template, or raw HTML.
-- **Capability growth** — a token, key, OAuth grant, plugin, or agent tool gains scope after refresh, role change, caching, or composition.
+- **Capability growth** — a token, key, OAuth grant, plugin, or agent tool gains scope after refresh, role change, caching, or composition; partner, staging, or integration keys granted broad cross-org or read/write scope instead of least-privilege, per-tenant, or short-lived tokens.
 - **Revocation windows** — delete, revoke, or role removal not seen by a cache or a token already issued.
 - **Restore / undelete / rollback** — re-applies current ownership and authz, or restores an old invalid state?
 
@@ -71,16 +80,17 @@ Work one invariant at a time:
 
 ### Obvious, still check
 
-Secrets or keys in the diff; security TODOs (`TODO: add auth`); debug or admin routes reachable in prod; `eval` / `exec` / shell / dynamic import with input; wildcard CORS with credentials; open redirects (`next`, `redirect`, `return`, `url`); stack traces or SQL errors in responses. Trace each one to impact before reporting — a flag alone is not a finding.
+Secrets or keys in the diff; security TODOs (`TODO: add auth`); debug or admin routes reachable in prod; `eval` / `exec` / shell / dynamic import with input; wildcard CORS with credentials; open redirects (`next`, `redirect`, `return`, `url`); stack traces or SQL errors in responses; `<form>` with credentials or PII missing `method="post"` (pre-hydration `GET` puts fields in URL, logs, and analytics); secret/token checks using `===` instead of constant-time comparison (`timingSafeEqual`); unpinned CI actions/Docker images/CLIs (pin external actions to full commit SHAs, not mutable tags), workflows with secrets triggered by untrusted PRs, new dependencies adding `postinstall` scripts, or local services bound to `0.0.0.0` instead of `127.0.0.1`. Trace each one to impact before reporting — a flag alone is not a finding.
 
 ### AI / agent surfaces
 
 When the diff touches prompts, retrieval, memory, or tool calls:
 
-- **Indirect injection** — retrieved or ingested content steers tool calls.
+- **Indirect injection** — retrieved or ingested content (including MCP tool descriptions/schemas and log fields) steers tool calls.
 - **Context bleed** — another session's or tenant's data enters the prompt or memory.
 - **Tool arguments** — model output reaches a sink (SQL, shell, URL, path) without the same validation user input gets.
 - **Confused deputy** — the agent acts with more authority than the user who prompted it.
+- **Secrets in traces & logs** — API keys, tokens, or full URLs (fragments/query params) written unredacted into LLM traces, AI chats, SQL logs, or analytics events.
 
 ## Status and severity
 
