@@ -36,6 +36,7 @@ The model may reach for these on its own, and you can also call them by name.
 | [`write-tests`](skills/write-tests/SKILL.md) | Write or prune tests so each one names the regression it catches |
 | [`debug-root-cause`](skills/debug-root-cause/SKILL.md) | Trace failures to root cause; fix there, not symptoms |
 | [`critique-me`](skills/critique-me/SKILL.md) | Pre-merge review and fixer for a diff or PR |
+| [`do-better`](skills/do-better/SKILL.md) | Score work with unbiased judges, improve it, score it again |
 | [`code-smells`](skills/code-smells/SKILL.md) | Find code that passes piece-by-piece review but is wrong as a whole |
 | [`blast-radius`](skills/blast-radius/SKILL.md) | Find what a change breaks outside its diff; prove the one safety fact by running code |
 | [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Generate project-local `verify-<app>` harness + feature map |

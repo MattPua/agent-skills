@@ -35,4 +35,4 @@ A subagent knows only what the brief says. Include the goal, the files it may to
 
 - Check each finding against the code before fixing it, including whether something upstream already prevents it.
 - Read the diff yourself. Passing tests don't show that a caller's behavior stayed the same.
-- For repeated reviews, stop by `critique-me` → Repeat rounds. Don't loop on a score.
+- For repeated reviews, stop by `critique-me` → Repeat rounds. Don't loop on a score, unless the user set a target: then `do-better` → Stopping.

@@ -3,7 +3,7 @@ name: do-it
 description: "Single entry for rigorous work: picks a playbook (bug fix, feature, batch of tasks, investigation, pre-merge, docs lesson, verification harness), runs the leaf skills, then reviews, improves and commits. Use at the start of any change bigger than a small tweak, and for any investigation or pre-merge review, even when the user just describes the task without naming a skill. Skip for one-line edits, config tweaks, and quick questions."
 metadata:
   author: mattpua
-  version: "1.9.0"
+  version: "1.10.0"
 ---
 
 # do-it
@@ -37,7 +37,7 @@ One entry point. Match the task to a playbook, then follow it. Leaf skills fire 
 Run this once the playbook's steps are done, without asking in between. The user should not have to type "review it", "can we do better" or "commit". Skip it for read-only work and when you are a subagent.
 
 1. **Review.** Call the Skill tool with `"critique-me"` on this task's diff, unless the playbook already ran it on the final diff. Fix what it says to fix.
-2. **Improve, once.** Reread the result against what the user asked for and ask what would make it better. Make the improvements that are small and inside the task. List anything bigger, or that changes what was asked for, in the reply.
+2. **Improve, once.** Reread the result against what the user asked for and ask what would make it better. Make the improvements that are small and inside the task. List anything bigger, or that changes what was asked for, in the reply. When the result is mainly something people look at or read (a screen, visual, name, copy), do this step by calling the Skill tool with `"do-better"` in Improve mode, *if installed*.
 3. **Recheck.** Run the project's checks and tests again if steps 1 or 2 changed anything, and exercise the changed path again if its behavior changed.
 4. **Commit.** Using this skill counts as the user asking for a commit, unless they or the project's instructions say otherwise. Commit only this task's changes, on the branch the project's rules call for. Leave work that isn't yours alone. Checks failing, or a **Decide before push** finding open → don't commit; say why.
 5. **Ask once to push**, merge or deploy, together with any open decisions, and say what goes live. Skip the question if the user already asked for it.

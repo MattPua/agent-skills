@@ -26,6 +26,7 @@
       "description": "Explicit review and prose passes.",
       "skills": [
         "critique-me",
+        "do-better",
         "code-smells",
         "blast-radius",
         "unslop"
