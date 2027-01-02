@@ -32,7 +32,7 @@ Prefer “do X” over “don’t do Y”. Negation activates the banned behavio
 
 ## Cross-skill calls
 
-Operative steps name the **Skill tool** and the skill: `Call the Skill tool with "living-docs"`. One skill per call. Do not rely on `/skill` slash syntax (harness-specific).
+Operative steps name the **Skill tool** and the skill: `Call the Skill tool with "living-docs"`. One skill per call. Do not rely on `/skill` slash syntax (harness-specific). In harnesses without a `Skill` tool, execute that step by reading the target skill's `SKILL.md` from your available skills list; when delegating to a subagent, pass resolved file paths for any skill or `references/` file it needs.
 
 
 Structural rules (name = folder, description length (max 450 chars), SKILL.md size, links, cross-skill calls, README listing) are enforced by `scripts/check-skills.mjs` in CI.

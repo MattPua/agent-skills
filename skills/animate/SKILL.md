@@ -1,182 +1,60 @@
 ---
 name: animate
-description: "Build an animation from scratch: whether to animate, which properties, curve, duration, interruption and exit. Use when asked to animate something or add a transition. To critique existing motion use review-animations."
+description: "Build or review UI motion. Use when adding, changing or reviewing transitions, keyframes, springs or gestures. Covers whether to animate at all, easing, duration, origin, interruption, exit and reduced motion."
+metadata:
+  author: mattpua
+  version: "2.0.0"
 ---
 
-# Building Animations
+# animate
 
-A construction skill. It does ONE thing: turn a request for motion into an implementation that would survive a strict review. It does not critique a diff (that's `review-animations`).
+Build motion that survives a strict craft review — or review existing motion against the same bar (derived from Emil Kowalski's design engineering standards).
 
-Make the call, state the reasoning in one line, write the code. Never present motion options as a menu.
+The project's design doc, motion tokens and component library come first. Motion a library ships by default (shadcn, Radix, `cmdk`) is not a finding; motion the diff adds or overrides is.
 
-## Hard Rules
+Full curves, budgets, gesture physics, and edge rules: [references/standards.md](references/standards.md). Ready-to-adapt implementations (button press, popover, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss): [references/recipes.md](references/recipes.md).
 
-1. **Run the sequence in order.** Steps 1 and 2 gate everything. Don't reach for a curve before you know whether it animates at all.
-2. **No approximated values.** Every curve, duration, and spring config comes from the codebase's existing tokens or the tables below. Never invent `cubic-bezier(0.4, 0, 0.2, 1)` because it looks familiar.
-3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect.
-4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
-5. **Cheapest tool that works.** Don't install a motion library for a fade.
+## Build sequence (run in order)
 
-## The Build Sequence
+Make the call, state the reasoning in one line, write the code. Never offer motion options as a menu.
 
-### 1. Should this animate at all?
+1. **Should this animate at all?**
+   - **100+/day or keyboard-initiated** (shortcuts, command palette toggle) → **No animation. Ever.** Stop and ship an instant state change.
+   - **Tens/day** (hover, list navigation) → near-imperceptible or nothing.
+   - **Occasional** (modals, drawers, toasts) → standard animation.
+   - **Rare / first-time** (onboarding, celebration) → delight budget lives here.
+2. **Name the purpose** in one of six words: *feedback*, *spatial consistency*, *state indication*, *preventing a jarring change*, *explanation* (marketing/onboarding only), or *delight* (rare tier only). Can't name it, or it moves data the user is reading → don't animate.
+3. **Pick the cheapest tool** — CSS transition (hover/press/state toggle) → CSS `@starting-style` (mount entry) → CSS animation on `transform`/`opacity` (compositor-smooth under load) → WAAPI (`element.animate()`) → Motion (`motion.dev`, only for springs, layout, exit, gestures). Reuse the project's existing tokens and component primitives.
+4. **Pick GPU-safe properties & physicality** — `transform` and `opacity` only (`clip-path` and measured-height accordions are the only exceptions). Never `scale(0)` — start from `scale(0.9–0.97)` + `opacity: 0`. Anchor popovers/menus/tooltips to their trigger (`transform-origin` set to the variable the library exposes: `--transform-origin` in Base UI, `--radix-popover-content-transform-origin` and its siblings in Radix); modals stay `center`. Set `transform` directly on the element, never via a CSS variable on a parent.
+5. **Easing & duration (or spring)** — Read [references/standards.md](references/standards.md) (and [references/recipes.md](references/recipes.md) when matching a standard component). Never `ease-in` on UI; use codebase tokens or strong custom curves (`--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`). Keep UI motion **under 300ms** (modals/drawers 200–500ms; Sonner-style toasts 400ms `ease`). Use springs (`{ type: "spring", duration: 0.5, bounce: 0.2 }`, bounce 0.1–0.3 only for drag/playful UI) for interruptible gestures.
+6. **Interruption & exit** — CSS transitions (not keyframes) for anything triggered rapidly so it retargets mid-flight. Exit along the entry path. Asymmetric timing on deliberate holds (slow press, snappy release).
+7. **Accessibility & pointer gating** — Ship `@media (prefers-reduced-motion: reduce)` (keep opacity/color comprehension cues, drop transform movement) and `@media (hover: hover) and (pointer: fine)` on `:hover` motion in the same change, never as a follow-up.
 
-| Frequency | Decision |
+**Build output:** write the code, then state frequency tier + purpose (or why motion was rejected), tool/properties/curve/duration, and any device/slow-mo feel check needed.
+
+## Never ship (automatic Block in review)
+
+| Violation | Instead |
 | --- | --- |
-| 100+ times/day (keyboard shortcuts, command palette toggle) | **No animation. Ever.** Stop here. |
-| Tens of times/day (hover effects, list navigation) | Near-imperceptible only — fast and subtle, or nothing |
-| Occasional (modals, drawers, toasts) | Standard animation |
-| Rare / first-time (onboarding, success, celebration) | The delight budget lives here |
+| Animation on a keyboard shortcut, command palette, or 100+/day action | Delete the animation |
+| `transition: all` | Name exact properties |
+| `scale(0)` or pure-fade popover entrance with no transform (outside reduced-motion) | `scale(0.95)` + `opacity: 0` |
+| `ease-in` on UI, or weak built-in CSS easing on deliberate motion (toast `ease` excepted) | Strong custom `--ease-out` curve |
+| UI duration > 300ms with no stated reason (modals/drawers/sheets/toasts excepted) | 125–250ms per element table |
+| `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip | The library's origin variable (step 4) |
+| Keyframes on toasts, toggles, or rapidly re-triggered elements | CSS transitions or springs |
+| Animating `width`/`height`/`margin`/`padding`/`top`/`left` (measured accordion excepted) | `transform` / `opacity` / `clip-path` |
+| Driving child transforms from a parent CSS variable, or pre-14.2 Motion `x`/`y`/`scale` under load | Direct `transform` on the element; Motion 14.2+ or full transform string |
+| Missing `prefers-reduced-motion` handling on movement, or ungated `:hover` motion | Gentler reduced-motion variant + `@media (hover: hover) and (pointer: fine)` |
+| Symmetric timing on a press-and-release / hold interaction, or everything-at-once group entrance | Asymmetric timing; 30–80ms non-uniform stagger |
 
-**Keyboard-initiated actions are a disqualifier, not a judgment call.** Raycast has no open/close animation — that is correct for something opened hundreds of times a day.
+## Review mode
 
-If the request fails this gate, say so plainly and don't write the animation. Offer the non-motion alternative (instant state change, a static affordance) instead.
+Asked to review motion, or run as a `critique-me` specialist: default to flagging — approval is earned.
 
-### 2. What is the purpose?
-
-Name it in one of these words before continuing:
-
-- **Feedback** — confirming the interface heard the user
-- **Spatial consistency** — showing where something came from or went
-- **State indication** — making a state change legible
-- **Preventing a jarring change** — bridging content that would otherwise teleport
-- **Explanation** — demonstrating how something works (marketing/onboarding only)
-- **Delight** — allowed *only* at the rare/first-time tier
-
-Can't name it? Don't build it. "It looks cool" on a frequently-seen element is a reason to stop.
-
-Also check **function**: data the user is reading or acting on should not move for style. A decorative mouse-tracking effect belongs on a marketing page, not on a graph in a banking app.
-
-### 3. Pick the tool — cheapest that works
-
-Walk down; stop at the first that fits.
-
-| Need | Tool |
-| --- | --- |
-| Hover, press, color, a state toggle you control with a class or attribute | **CSS transition** |
-| Entry animation on mount, no JS state | **CSS `@starting-style`** |
-| Predetermined motion that must stay smooth while the page is busy loading | **CSS animation** (`transform`/`opacity` run on the compositor) |
-| Programmatic control with CSS performance, no library | **WAAPI** (`element.animate()`) |
-| Springs, layout animations, exit animations, gesture-driven values | **Motion** (`motion.dev`) |
-
-CSS animations beat JS under load — on `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
-
-If the task needs a *component* rather than an animation — a toast, a drawer, a command menu, a dropdown — use the component library the project already has. Hand-rolling those is how you end up with a `<div>` dropdown and no focus management.
-
-### 4. Pick the properties
-
-- **`transform` and `opacity` only.** They skip layout and paint and run on the GPU. `width`/`height`/`margin`/`padding`/`top`/`left` trigger all three. (`clip-path` is the sanctioned fourth — see RECIPES.md. `height` is tolerated only for accordions, where there's no transform equivalent.)
-- **Never `scale(0)`.** Start from `scale(0.9–0.97)` + `opacity: 0`. Nothing in the real world appears from nothing.
-- **`transform-origin` at the trigger** for popovers, dropdowns, menus, tooltips — `var(--transform-origin)` in Base UI. **Modals are exempt**; they're not anchored to a trigger, so they stay centered.
-- **Percentages in `translate()`** are relative to the element's own size — `translateY(100%)` moves by its own height whatever the content. Prefer over hardcoded pixels.
-- **In Motion, newest versions hardware accelerate independent transforms like `x`/`y`/`scale`/`rotate`.**
-
-```jsx
-<motion.div animate={{ x: 100 }} />                          // motion 14.2+: hardware accelerated
-<motion.div animate={{ transform: "translateX(100px)" }} />  // hardware accelerated in every version
-```
-
-- **Never drive a child's transform from a CSS variable on the parent** — it recalculates styles for every child. Set `transform` on the element directly.
-
-### 5. Easing and duration — or a spring
-
-**Easing**, in decision order:
-
-| Situation | Easing |
-| --- | --- |
-| Entering or exiting | `ease-out` |
-| Moving / morphing on screen | `ease-in-out` |
-| Hover / color change | `ease` |
-| Constant motion (marquee, progress) | `linear` |
-| Default | `ease-out` |
-
-**Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
-
-Built-in CSS easings are too weak. Use these:
-
-```css
---ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI */
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* strong ease-in-out for on-screen movement */
---ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve (Ionic) */
-```
-
-Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/). Don't hand-roll one.
-
-**Duration:**
-
-| Element | Duration |
-| --- | --- |
-| Button press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
-| Marketing / explanatory | Can be longer |
-
-**UI animations stay under 300ms** (modals, drawers, sheets, toasts excepted): perceived performance, and well inside the Doherty threshold (~400ms).
-
-**Reach for a spring instead** when the motion is drag with momentum, an element that should feel alive, a gesture the user can interrupt or reverse, or decorative mouse-tracking:
-
-```js
-{ type: "spring", duration: 0.5, bounce: 0.2 }        // Apple-style — easier to reason about
-{ type: "spring", mass: 1, stiffness: 100, damping: 10 }  // traditional physics — more control
-```
-
-Keep bounce at 0.1–0.3, and avoid bounce in most UI — reserve it for drag-to-dismiss and playful interactions.
-
-### 6. Interruption and exit
-
-- **Transitions, not keyframes, for anything triggered rapidly** — toasts, toggles, anything a user can fire twice in a second. Transitions retarget from the current value; keyframes restart from zero.
-- **Springs for gestures**, because they carry velocity through an interruption.
-- **Exit the way it entered.** A toast that slides in from the bottom leaves through the bottom. Symmetric paths are what make swipe-to-dismiss feel obvious.
-- **Asymmetric timing where the user is deciding.** Slow on the deliberate phase (a hold-to-confirm press: 2s linear), snappy on the system response (release: 200ms ease-out).
-
-### 7. Reduced motion and pointer gating
-
-Ships with the animation, every time.
-
-```css
-@media (prefers-reduced-motion: reduce) {
-  .element { animation-name: fade; } /* same timing, opacity only — drop transform-based motion */
-}
-
-@keyframes fade { from { opacity: 0; } }
-
-@media (hover: hover) and (pointer: fine) {
-  .element:hover { transform: scale(1.05); } /* touch fires false hovers on tap; menus opening on hover need hover intent (short delay) */
-}
-```
-
-```jsx
-const reduce = useReducedMotion();
-const closedX = reduce ? 0 : '-100%';
-```
-
-Reduced motion means **fewer and gentler** animations, not zero — keep transitions that aid comprehension, remove movement and position changes.
-
-## Recipes
-
-For ready-to-build implementations of the common cases — button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, scroll reveal, drag-to-dismiss — see [RECIPES.md](RECIPES.md). Load it whenever the request matches one of those components; start from the recipe rather than from a blank file.
-
-## Never Ship
-
-Self-check before you finish. Each of these is an automatic block in `review-animations`:
-
-| Never | Instead |
-| --- | --- |
-| `transition: all` | Name the exact properties |
-| `transform: scale(0)` entrance | `scale(0.95)` + `opacity: 0` |
-| `ease-in` on a UI element | `ease-out` or a strong custom curve |
-| Built-in `ease-out` on a deliberate animation | `cubic-bezier(0.23, 1, 0.32, 1)` |
-| Animation on a keyboard shortcut or 100+/day action | No animation |
-| UI duration over 300ms with no reason | 150–250ms |
-| `transform-origin: center` on a trigger-anchored popover | `var(--transform-origin)` (modals exempt) |
-| Keyframes on toasts, toggles, rapidly-triggered elements | CSS transitions |
-| Animating `width`/`height`/`margin`/`padding`/`top`/`left` | `transform` / `opacity` |
-| Motion `x`/`y`/`scale` props under load on versions before 14.2 | Upgrade to 14.2+, or a full `transform` string |
-| Ungated `:hover` motion | `@media (hover: hover) and (pointer: fine)` |
-| Missing `prefers-reduced-motion` | Gentler variant, not zero |
-| Everything entering at once | 30–80ms stagger |
-
-## Output
-
-Write the code, then a few lines: frequency tier and purpose (or why it was rejected); tool, properties, curve, duration; and anything that needs a feel-check (play at 2–5× or step frames in DevTools, test gestures on a device). When the honest answer is "this shouldn't animate," give it.
+1. Read [references/standards.md](references/standards.md) first and pull every recommended curve, duration, or spring value from it.
+2. Measure every animation in the diff against the Build sequence, the 9 standards in `references/standards.md` (justified frequency, responsive easing, sub-300ms, origin/physicality, interruptibility, GPU-only properties, accessibility, asymmetric enter/exit, cohesion), and the Never-ship table above.
+3. Prefer fixes in this order: **1. Delete** → **2. Reduce** → **3. Fix easing** → **4. Fix origin/physicality** → **5. Make interruptible** → **6. Move to GPU** → **7. Asymmetric timing** → **8. Polish (blur crossfade / stagger / `@starting-style`)** → **9. Reduced-motion & hover gating**.
+4. Edit nothing. Report:
+   - **Findings table:** `| Before | After | Why |` citing `file:line` and exact values from `references/standards.md`.
+   - **Verdict:** commentary grouped by impact, ending in **Block** (any feel-breaking regression, high-frequency/keyboard animation, `scale(0)`/`ease-in` on UI, or non-GPU animation with a clear GPU fix) or **Approve**.

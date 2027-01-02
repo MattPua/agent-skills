@@ -16,20 +16,36 @@
         "verify-work",
         "write-tests",
         "living-docs",
-        "debug-root-cause",
         "create-verification-skill",
         "maintain-verification-skill"
       ]
     },
     {
       "title": "Review",
-      "description": "Explicit review and prose passes.",
+      "description": "Explicit review, judging, and prose passes.",
       "skills": [
         "critique-me",
         "do-better",
         "code-smells",
         "blast-radius",
         "unslop"
+      ]
+    },
+    {
+      "title": "UI & Motion",
+      "description": "Design, stress-test, prototype, animate, and verify accessible interfaces.",
+      "skills": [
+        "design-ui",
+        "a11y",
+        "animate",
+        "prototype"
+      ]
+    },
+    {
+      "title": "Learning",
+      "description": "Socratic tutoring to mastery.",
+      "skills": [
+        "teach-me"
       ]
     }
   ]

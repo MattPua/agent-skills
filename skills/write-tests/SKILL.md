@@ -3,7 +3,7 @@ name: write-tests
 description: "Write or review tests that catch real regressions, at the cheapest layer that proves the behavior. Use when adding, changing, or deleting tests, doing TDD, reviewing test coverage for a change, or when asked to test something; also when a suite feels padded or slow."
 metadata:
   author: mattpua
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # write-tests
@@ -18,7 +18,7 @@ Every test earns its place by naming the breakage it catches. Count of tests, co
 4. **Write the tests.** Name each "scenario → outcome" in business terms. Assert outcomes and side effects (called with the right args, or not called), not internals.
 5. **Whole-file pass.** Re-read every test file you touched, in full — not just your additions. Tests written one session at a time each pass the gate alone and still pile up. Apply the rules under **Overlap**, then delete or merge.
 6. **Run them** — the new tests alone, then the suite they belong to. 100% pass, run twice for anything timing- or state-sensitive.
-7. **Report** each test with the regression it guards, each behavior you dropped with the reason, and the file's before/after test count from step 5.
+7. **Report** each test with the regression it guards, each behavior you dropped with the reason, the file's before/after test count from step 5, and every test that existed before this change and was removed or merged, with what covers it now.
 
 **Done when:** every remaining test has a named regression, the touched files have had a whole-file pass, the suite passes, and dropped behaviors are listed.
 
@@ -45,7 +45,11 @@ branches, side effects, edges, already-done states, the bug just fixed.
 
 ## Deleting tests
 
-Deleting is part of the job. Apply the value gate and **Overlap** to existing tests in every file you touch (step 5), not only when asked to review a suite.
+Deleting is part of the job. Apply the value gate and **Overlap** to existing tests in every file you touch (step 5), not only when asked to review a suite. Nothing else covers it, or you can't tell why it exists → keep it and mention it.
+
+## Review mode
+
+Asked to review, or run as a `critique-me` specialist: read every touched test file in full, apply the value gate and **Overlap**, edit nothing, and report one row per missing, padded or overlapping test: `file:line`, the regression it does or should catch, and the proposed change.
 
 ## Setup
 

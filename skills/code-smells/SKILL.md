@@ -1,9 +1,9 @@
 ---
 name: code-smells
-description: "Find code that passes review piece by piece but looks wrong as a whole: repeated moves, reinvented helpers, unnamed concepts, needless layers, type lies, noise, and size out of proportion. Use after finishing a feature or multi-file change, inside a pre-merge review, when the user asks what's sus or over-complicated, or when the user asks you to fix something that was working but badly shaped."
+description: "Find code that passes line-by-line review but looks wrong as a whole: repeated moves, reinvented helpers, unnamed concepts, needless layers, type lies, noise, and disproportionate size. Use when asked what looks over-complicated or badly shaped, or after finishing a multi-file change."
 metadata:
   author: mattpua
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # code-smells
@@ -15,11 +15,11 @@ A smell is code that works and passes a per-line review, but that a careful huma
 1. **Widen the view.** Read every changed file in full, not the hunks. For each new symbol (type, helper, component, file, export, table/column, script, dependency) open its nearest siblings and callers. List: new symbols, new files, new deps, new casts, new comments, lines added vs. size of the feature.
 2. **Ask each family's question** (below) against that whole view. Read `references/examples.md` for calibration when a family is close.
 3. **Prove each finding.** A finding names its evidence: the existing symbol it duplicates, the N other sites that make the same move, the caller that proves a branch dead, the library already in the lockfile. No evidence → drop it.
-4. **Confirm with the user before fixing.** Every finding, even a clear one, goes to the user first — through the harness's question tool (`AskUserQuestion` / `AskQuestion`) when it has one, prose otherwise. One question per finding (up to 4 per call): name the family, the evidence, and the proposed fix; options like **Fix as proposed** (first), **Different fix**, **Leave it**. Don't edit code for a finding until the user picks a fix. Running as a subagent (no question tool) → return the findings unfixed, marked **Needs confirmation**, and the caller asks.
+4. **Confirm before fixing (batched).** When running standalone, confirm findings with the user in **one grouped question call** (up to 4 findings at once via the harness's question tool, or one short numbered prompt): name the family, evidence, and proposed fix (**Fix as proposed**, **Different fix**, **Leave it**), and wait for the answer before editing. Running as a subagent or inside `do-it` Finish → return findings unfixed under **Needs confirmation** (`critique-me` may auto-fix local mechanical overlaps like restating comments, dead branches, `Theoretical robustness`, or bugs confirmed by another reviewer, and batches structural/taste smells into a single end-of-task prompt).
 5. **Fix** what the user approved (smallest change, usually a deletion or a move to an existing home). Report the declined ones in a line each.
 6. **Codify.** When the user had to point out a smell, add the before/after to `references/examples.md` under its family (or the project's copy). Before adding, search the families and examples for one that already says it: if one does, sharpen that line or widen that family's tell instead of adding a near-copy. A new family only when no existing question would have caught it; then check that its boundary with the nearest family is stated, and move any examples that now sit on the wrong side.
 
-**Done when:** every family was asked, each finding has evidence, was confirmed with the user, and is fixed or declined, and user-caught smells are recorded without duplicating an existing family or example.
+**Done when:** every family was asked, each finding has evidence and is fixed, declined by the user, or returned under **Needs confirmation**, and user-caught smells are recorded without duplicating an existing family or example.
 
 ## Families
 

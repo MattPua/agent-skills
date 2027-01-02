@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Enforces the repo's structural rules so they don't need to live in prose.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
-import { join, dirname, resolve } from 'node:path'
+import { join, dirname, relative, resolve, sep } from 'node:path'
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), '..')
 const errors = []
@@ -37,12 +37,27 @@ for (const f of mdFiles) {
     if (/^(https?:|mailto:|#)/.test(link) || link.includes('{{')) continue
     if (!existsSync(resolve(dirname(f), link.split('#')[0]))) fail(f, `broken link ${link}`)
   }
+  // Backtick paths resolve from the file, its skill's root, or a skill named on the same line.
+  const owner = relative(join(root, 'skills'), f).split(sep)[0]
+  if (!skills.includes(owner)) continue
+  for (const line of text.split('\n')) {
+    const named = skills.filter(s => line.includes(`\`${s}\``))
+    const bases = [dirname(f), ...[owner, ...named].map(s => join(root, 'skills', s))]
+    for (const [, path] of line.matchAll(/`((?:references|playbooks|templates)\/[^`\s*<{]+)`/g))
+      if (!bases.some(b => existsSync(join(b, path)))) fail(f, `broken path ${path}`)
+  }
 }
 
 const readme = readFileSync(join(root, 'README.md'), 'utf8')
 for (const s of skills) if (!readme.includes(`skills/${s}/SKILL.md`)) fail('README.md', `does not list skill "${s}"`)
 const grouped = JSON.parse(readFileSync(join(root, 'skills.sh.json'), 'utf8')).groupings.flatMap(g => g.skills)
-for (const s of grouped) if (!skills.includes(s)) fail('skills.sh.json', `unknown skill "${s}"`)
+const seen = new Set()
+for (const s of grouped) {
+  if (!skills.includes(s)) fail('skills.sh.json', `unknown skill "${s}"`)
+  if (seen.has(s)) fail('skills.sh.json', `duplicate skill "${s}"`)
+  seen.add(s)
+}
+for (const s of skills) if (!seen.has(s)) fail('skills.sh.json', `unlisted skill "${s}"`)
 
 if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
 console.log(`ok: ${skills.length} skills, ${mdFiles.length} markdown files`)

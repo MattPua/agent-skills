@@ -3,7 +3,7 @@ name: living-docs
 description: "Decide whether a correction earns a durable fix, and put it where it will fire (lint, types, test, review checklist) — prose last. Default is to write nothing. Use when the same class of mistake has been corrected before, the user asks to record a lesson, verify-work finds a gap, docs and code diverge, or when placing new agent rules/skills/launchers."
 metadata:
   author: mattpua
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # living-docs
@@ -50,4 +50,4 @@ See `references/placement.md`. Prefer extending an existing artifact; prefer del
 
 ## Setup
 
-Copy `templates/anti-patterns-index.md` and topic templates into the project if it wants a prose fallback. Add `templates/standing-rule.md.example` for an always-loaded pointer. Do not add a stop hook that forces a doc edit after corrections — it inflates writes without improving hit rate.
+Copy `templates/anti-patterns-index.md` and `templates/topic-anti-patterns.md.example` into the project if it wants a prose fallback. Add `templates/standing-rule.md.example` for an always-loaded pointer. Do not add a stop hook that forces a doc edit after corrections — it inflates writes without improving hit rate.

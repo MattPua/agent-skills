@@ -65,7 +65,6 @@ Real cases a human caught after the agent's own review passed. Short form: what 
 - A multi-step verification flow where a link with a code was enough.
 - A cache in front of small or rarely-read data. → Read it each time; cache only after a measured cost.
 - A step the user performs that the system could do itself (click "send me a code" on a screen whose only job is entering that code; re-enter the password alongside a one-time code; confirm again after clicking a confirm link). → Do it automatically; ask for each factor once.
-- A debounce, a save queue, and a "newest choice wins" override so a user can change a setting while its save is in flight. → Disable the control until the save returns.
 - A post-processing normaliser that changed the output in 1 of 48 trials. → Drop it.
 - Undo history persisted server-side (whole snapshots) when undo within the session was all that was asked. → Keep it in memory.
 
@@ -135,6 +134,26 @@ Real cases a human caught after the agent's own review passed. Short form: what 
 
 - A 1500px unmount margin chosen as "3× the mount margin", untested. → Measure a few values, or label it a guess.
 - A 200-character cap on a tab name, set without looking at real names. → Check the real distribution first.
+
+## Design-system bypass
+
+- A custom modal backdrop + `<div role="dialog">` built inside a feature when the UI package already ships `<Dialog>` and `<Sheet>` with focus management. → Use the shared primitive.
+- A one-off inline skeleton box with raw hex colors and custom padding beside the app's shared skeleton/row loading state. → Reuse or extend the shared component.
+
+## Name drift
+
+- `deleteDisabledReason` reused to block editing as well as deleting. → Rename to `mutationDisabledReason` (or `readOnlyReason`) so a new reader guesses the scope.
+- `getActiveDoctors` returning archived rows after a flag was added. → Rename or restore the contract.
+
+## Reconcile instead of prevent
+
+- A debounce, a save queue, and a "newest choice wins" override so a user can change a setting while its save is in flight. → Disable the control until the save returns.
+- Client-side three-way merge logic for form edits made while an optimistic mutation settles. → Lock or await the submit instead of reconciling conflicting drafts.
+
+## Off the golden path
+
+- A `window.location.reload()` or manual `fetch` + local `useState` cache inside one screen when every sibling uses the router and query client's invalidation path. → Use the framework path.
+- Hand-parsing `request.json()` and auth headers inside a route handler when the repo's routes use validation and auth middleware. → Use the middleware.
 
 ## Stray change
 

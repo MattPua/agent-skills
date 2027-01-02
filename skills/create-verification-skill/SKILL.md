@@ -3,7 +3,7 @@ name: create-verification-skill
 description: "Generate a project-local verify-<app> / verify-<surface> skill that launches, drives, and proves the real app, plus a feature map. Use when something needs runtime verification and no project verify-* skill covers that app or surface, or when the user asks for a verification harness."
 metadata:
   author: mattpua
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # create-verification-skill
@@ -28,7 +28,7 @@ Broken checkout → fix or report precisely before generating. Verification scaf
 
 ## 2. Generate the skill
 
-Write under the project skills root (`.agents/skills/verify-<app>/`):
+Write `verify-<app>/` under the folder the project already keeps skills in (`.agents/skills/` or `.claude/skills/`; neither → `.agents/skills/`):
 
 `SKILL.md` with frontmatter `name: verify-<app>` and a description that names the app, surface, and when to use it.
 
@@ -43,7 +43,7 @@ Required sections (grounded in the interview — no leftover `{{…}}`):
 
 Copy shape from `templates/verify-app-skill.md.example` if helpful.
 
-End every generated skill with a `## Gaps in this skill` section: needed setup or a recipe it lacks → get it working ad hoc, then call `maintain-verification-skill` in quick mode with what you built.
+End every generated skill with a `## Gaps in this skill` section: needed setup or a recipe it lacks → get it working ad hoc, then Call the Skill tool with `"maintain-verification-skill"` in quick mode with what you built.
 
 ## 3. Seed the feature map
 

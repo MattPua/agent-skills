@@ -3,7 +3,7 @@ name: blast-radius
 description: "Find what a change could break outside its own diff before it ships, and prove the one fact it's safe because of by running real code. Use before merging a change that touches a shared type, a URL or slug scheme, a DB schema or migration, a public API or response shape, a config or feature flag, or anything other code reads by value rather than by symbol; also for \"what could this break\" or a small diff you don't trust."
 metadata:
   author: mattpua
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # blast-radius
@@ -13,6 +13,16 @@ Find what a change breaks somewhere else, before it ships. Listing callers is no
 ## When it's worth running
 
 Run it when other code depends on the change **by value**, not just by name. Skip it for changes whose effects stay inside the diff (copy, styling, a private helper with one caller).
+
+## Steps
+
+1. **Read the change.** The diff, the symbols it adds, changes, and deletes, and what it now does differently, including what the diff doesn't spell out. Read the PR description and commits.
+2. **Find the one fact it's safe because of.** Most risky-looking changes are safe because of a single fact ("every existing row gets a primary location in the backfill", "this only drops cache entries that are already dead"). Find it. If it holds, most risks clear at once. Spend your time here, not on a long list of maybes.
+3. **Look where grep stops.** Read the source of the library you call, at its pinned version and any local patch. Work out when things run (teardown, retries, SSR vs client). Follow what a symbol search misses: JSON an API returns, a DB column another app reads, a URL already indexed by search engines or stored in emails, a sitemap, a wire format, a feature flag, code three hops downstream.
+4. **Be honest about each risk.** Give it a real chance of happening and a real cost if it does. Keep the ones you confirmed; list the ones you checked and cleared separately. Cite a real `file:line`. A search that finds nothing is still an answer. Never invent a caller or an API.
+5. **Prove the one fact.** Run the real code with a script or test and paste what happened. Running as a read-only specialist → use a one-liner or a script in a temp directory outside the repo, and hand the script back instead of saving it.
+
+**Done when:** the one fact is proven by something you ran, or marked *unproven*, and every risk is confirmed or cleared with a citation.
 
 ## Don't trust your own writeup
 
@@ -25,14 +35,6 @@ A writeup that sounds right is worthless: it reads as convincing whether or not 
 5. You reproduced it in the running app.
 
 Step 4 is usually one small script that imports what the app ships and calls the exact function you're worried about.
-
-## Steps
-
-1. **Read the change.** The diff, the symbols it adds, changes, and deletes, and what it now does differently, including what the diff doesn't spell out. Read the PR description and commits.
-2. **Find the one fact it's safe because of.** Most risky-looking changes are safe because of a single fact ("every existing row gets a primary location in the backfill", "this only drops cache entries that are already dead"). Find it. If it holds, most risks clear at once. Spend your time here, not on a long list of maybes.
-3. **Look where grep stops.** Read the source of the library you call, at its pinned version and any local patch. Work out when things run (teardown, retries, SSR vs client). Follow what a symbol search misses: JSON an API returns, a DB column another app reads, a URL already indexed by search engines or stored in emails, a sitemap, a wire format, a feature flag, code three hops downstream.
-4. **Be honest about each risk.** Give it a real chance of happening and a real cost if it does. Keep the ones you confirmed; list the ones you checked and cleared separately. Cite a real `file:line`. A search that finds nothing is still an answer. Never invent a caller or an API.
-5. **Prove the one fact.** Write a script or test that runs the real code, run it, and paste what happened.
 
 ## What to hand back
 
